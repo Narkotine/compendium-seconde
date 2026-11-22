@@ -1,6 +1,6 @@
-# Proposition d’architecture — appli « Maths Seconde » (non créée)
+# Architecture — appli « Maths Seconde »
 
-> Document de planification (20 octobre 2026). Rien n’est créé dans `/workspace/compendium-seconde-app` tant que Nguhma n’a pas validé ce plan et le chapitre pilote.
+> Document de planification (20 octobre 2026, mis à jour le 22 novembre 2026). L’appli existe dans `/workspace/compendium-seconde-app` (lecture + entraînement du chapitre 01). Rien n’est publié sans l’accord explicite de Nguhma.
 
 ## 1. Socle (idées recopiées de l’appli collège v0.10, aucun import)
 
@@ -50,6 +50,50 @@ Objectif : entretenir les automatismes de seconde **et** préparer la partie 1 d
 
 Générateurs (identifiants provisoires) : `rit-calcul` (fractions, puissances, écritures, ordres de grandeur, conversions, développer/factoriser, équations simples, isoler), `rit-proportions`, `rit-evolutions` (dont [1re] : valeur finale/initiale, taux, successives, réciproque), `rit-fonctions` (image/antécédent sur courbe, équation de courbe, affine ; [1re] : coefficient directeur, droite, signe d’un produit, produit nul), `rit-geometrie`, `rit-stats`, `rit-probas` (dont [1re] : tableau croisé, arbre, $P(A \cap B)$ / $P_A(B)$ / $P_B(A)$).
 
+
+## 2 ter. Longueur des séries, allongement et étoiles (22 novembre 2026)
+
+Demande de Nguhma, à intégrer dès la conception du moteur (mêmes règles que pour les compendiums collège et primaire, code entièrement réécrit ici). Réglage stocké dans `compendium-seconde.settings` (champ `seriesLength`). Étoiles dans `compendium-seconde.progress`. Série en cours dans `sessionStorage` sous `compendium-seconde.serie:…`.
+
+### Longueur
+
+- **Adaptative** (défaut) : la série commence à **5** questions.
+- Fixes proposées : **3**, **5**, **10**.
+- **Nombre libre** : entier entre **2** et **20** inclus ; une saisie hors bornes ou non entière est refusée, avec un message, et n’est pas enregistrée.
+
+### Allongement (mode adaptatif seulement)
+
+- Une **réponse fausse** (essai consommé ; une saisie illisible ne compte pas) allonge la série de **1 question** si c’est la première erreur de la série, et de **2 questions** à partir de la deuxième.
+- Une question ne déclenche cet ajout **qu’une fois**, même si plusieurs essais sont ratés ou si le corrigé est ensuite révélé.
+- Les questions ajoutées sont du **même type** que la série en cours.
+- **Plafond : 15** questions.
+- Demander un **indice** ne compte pas comme une erreur et n’allonge pas la série, mais **casse** la série de réussites « propres ».
+- En longueur fixe, une erreur n’allonge pas la série.
+
+### Proposition « passer à la suite » (mode adaptatif seulement)
+
+- Une réussite **propre** = question validée au **premier essai**, **sans indice**.
+- Après **3 réussites propres consécutives**, s’il reste des questions, on propose de passer à la suite. L’élève peut accepter (série terminée, étoiles) ou continuer (le compteur de la proposition revient à 0 ; il faudra 3 nouvelles réussites propres).
+- Si la question en cours était la dernière, on termine normalement, sans proposition.
+
+### Bouton pour quitter
+
+- Un bouton **« Quitter la série → exercice suivant du chapitre »**, distinct du bouton **« Question suivante »** (emplacement en bas, style de lien discret, libellé explicite), envoie au **type d’exercice suivant** du chapitre.
+- Une série **quittée en cours** ne rapporte **pas d’étoiles** (le meilleur score déjà obtenu pour ce type est conservé).
+
+### Barème d’une série terminée
+
+Série terminée = toutes les questions traitées, ou proposition « passer à la suite » acceptée.
+
+- **★★★** : toutes les questions réussies au premier essai sans indice
+- **★★** : toutes finalement réussies par l’élève, et au moins les deux tiers au premier essai sans indice
+- **★** : série terminée (même si certaines questions ont été révélées)
+- **0** : série quittée en cours, ou série non terminée
+
+### Types du chapitre 01 (v0.2)
+
+`classer` (plus petit ensemble N/Z/D/Q/R), `ecrire-intervalle` (inégalité → intervalle), `appartient`, `inter-union`, `distance` (valeur absolue), `centre-rayon` ($\lvert x-a\rvert \leqslant r$). Pas de calculatrice à cette étape.
+
 ## 3. Extensions du moteur
 
 - `surd.ts` : nombres de la forme $a + b\sqrt{n}$ exacts (chapitres 03, 07 normes, 12).
@@ -89,10 +133,12 @@ Calculatrice : toujours masquée en mode Rituels (§ 2 bis). Ailleurs, même pol
 1. Validation du pilote 01 (style, longueur, figures) et des réponses aux questions ci-dessous.
 2. Rédaction des chapitres par vagues (Nombres/Algèbre 02–05 ; Fonctions 09–12 ; Géométrie 06–08 ; Données et hasard 13–16 ; transversaux 17–18), revue par lot.
 3. Appli v0.1 : coque + contenu (lecture seule), tests de navigation, clés et caches préfixés.
-4. Entraînement : chapitre 01 en pilote (saisie intervalle + droite), puis chapitre par chapitre avec tests de propriétés et e2e.
+4. Entraînement : **chapitre 01 en place** (v0.2 : classer, intervalles, appartenance, inter/union, distance, centre-rayon ; séries adaptatives, réglages, étoiles ; tests 2 000 graines et e2e). Suites : calculatrice, droite numérique, autres chapitres.
 5. Publication `gh-pages` seulement sur accord explicite.
 
 ## 6. Décisions (20 octobre 2026)
+
+Validé par Nguhma (22 novembre 2026) : séries adaptatives par défaut, longueur réglable, bouton distinct pour quitter vers le type suivant, barème d’étoiles ci-dessus (§ 2 ter) ; à intégrer dès la conception du moteur.
 
 Validé par Nguhma : programme 2026 ; suggestions 1 à 6 de `COMPARAISON-PREMIERE.md` (Rituels orientés épreuve anticipée, fiche Automatismes, chapitres 11, 13, 15, 16 réutilisables en première avec « Et en première ? », passerelles ★★★ hors programme, chapitres 17 et 18 à part, exigence de rédaction). Refusé pour l’instant : projet « première ».
 

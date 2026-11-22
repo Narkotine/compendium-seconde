@@ -1,9 +1,9 @@
 {
   "name": "compendium-seconde-app",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Maths Seconde : PWA hors ligne de lecture du compendium de maths de seconde (programme BO n° 14 du 2 avril 2026)",
+  "description": "Maths Seconde : PWA hors ligne du compendium de maths de seconde (programme BO n° 14 du 2 avril 2026), avec exercices générés",
   "scripts": {
     "content": "node scripts/build-content.mjs",
     "icons": "node scripts/make-icons.mjs",
@@ -12,11 +12,13 @@
     "build": "npm run content && tsc --noEmit && vite build && node scripts/check-dist.mjs",
     "check": "node scripts/check-dist.mjs",
     "preview": "vite preview --port 4175 --strictPort",
-    "test": "node scripts/check-dist.mjs && node scripts/e2e.mjs",
-    "test:e2e": "node scripts/e2e.mjs",
+    "test": "npm run test:unit && node scripts/check-dist.mjs && npm run test:e2e",
+    "test:e2e": "node scripts/e2e.mjs && tsx scripts/e2e-practice.mts",
     "captures": "node scripts/captures.mjs",
     "sync-cours": "bash scripts/sync-cours.sh",
-    "publish:gh": "bash scripts/publish-gh.sh"
+    "publish:gh": "bash scripts/publish-gh.sh",
+    "test:unit": "tsx tests/series.test.ts && tsx tests/generators.test.ts 2000",
+    "captures:series": "tsx scripts/captures-series.mts"
   },
   "devDependencies": {
     "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
@@ -25,6 +27,7 @@
     "marked": "^18.1.1",
     "puppeteer-core": "^24.43.1",
     "sharp": "^0.35.5",
+    "tsx": "^4.23.15",
     "typescript": "~5.9.3",
     "vite": "^8.3.5",
     "vite-plugin-pwa": "^2.0.0",

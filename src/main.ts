@@ -6,6 +6,8 @@ import './styles.css';
 import { settings, lastRead, saveScroll, getScroll, type Theme } from './store';
 import { $, esc, norm, ICON } from './ui';
 import { initPwa } from './pwa';
+import { practiceFor } from './practice/registry';
+import { renderPracticeHub, renderSeries, renderSettings } from './practice/ui/page';
 
 interface TocEntry { id: string; lvl: number; num: string; title: string; part: string; html?: string }
 interface Chapter {
@@ -64,11 +66,12 @@ async function getChapterHtml(slug: string) {
 }
 
 // ------------------------------------------------------------------ gabarit
-function topbar(opts: { back?: boolean; title?: string }) {
+function topbar(opts: { back?: boolean; title?: string; settings?: boolean }) {
   return `<header class="topbar">
     ${opts.back ? `<a class="icon-btn" href="#/" aria-label="Accueil" title="Accueil">${ICON.home}</a>` : ''}
     <div class="topbar-title">${opts.title ? esc(opts.title) : `<span class="brand">Maths <b>Seconde</b></span>`}</div>
     <a class="icon-btn" href="#/recherche" aria-label="Rechercher" title="Rechercher">${ICON.search}</a>
+    <a class="icon-btn" href="#/reglages" aria-label="Réglages" title="Réglages">${ICON.gear}</a>
     <button type="button" class="icon-btn theme-btn"></button>
   </header>`;
 }
@@ -139,6 +142,7 @@ async function renderChapter(slug: string, target: string | null, route: string)
         ${c.intro ? `<p class="ch-intro">${c.intro}</p>` : ''}
         ${jumps.length ? `<nav class="jumps" aria-label="Parties du chapitre">${jumps.map(([l, id]) => `<a class="chip" href="#/ch/${slug}/${id}">${l}</a>`).join('')}
           <details class="toc-mobile"><summary class="chip">${ICON.toc} Sommaire</summary>${tocHtml(c)}</details></nav>` : ''}
+        ${practiceFor(slug) ? `<p class="practice-cta"><a class="btn" href="#/entrainement/${slug}">S’entraîner sur ce chapitre</a></p>` : ''}
       </header>
       <article class="prose">${html}</article>
       <nav class="pager" aria-label="Chapitres voisins">
@@ -261,13 +265,19 @@ async function route() {
   clearTimeout(st);
   const h = location.hash || '#/';
   if (!h.startsWith('#/')) return; // ancres simples : laissées au navigateur
-  const parts = h.slice(2).split('/');
-  const key = parts[0] === 'ch' ? `ch/${parts[1]}` : parts[0] || 'home';
+  const qpos = h.indexOf('?');
+  const path = (qpos >= 0 ? h.slice(0, qpos) : h).slice(2);
+  const query = new URLSearchParams(qpos >= 0 ? h.slice(qpos + 1) : '');
+  const parts = path.split('/');
+  const key = parts[0] === 'ch' ? `ch/${parts[1]}` : parts[0] === 'entrainement' ? `ex/${parts[1] || ''}` : parts[0] || 'home';
   currentRoute = key;
   try {
     if (parts[0] === '' || parts[0] === undefined) { app.dataset.view = 'home'; renderHome(); requestAnimationFrame(() => window.scrollTo(0, getScroll('home') ?? 0)); }
     else if (parts[0] === 'ch' && parts[1]) await renderChapter(parts[1], parts[2] ? decodeURIComponent(parts[2]) : null, key);
     else if (parts[0] === 'recherche') await renderSearch(decodeURIComponent(parts.slice(1).join('/')));
+    else if (parts[0] === 'reglages') renderSettings(app, topbar, wire);
+    else if (parts[0] === 'entrainement' && parts[1] && parts[2] === 'serie') renderSeries(app, parts[1], query, topbar, wire);
+    else if (parts[0] === 'entrainement' && parts[1]) renderPracticeHub(app, parts[1], topbar, wire);
     else renderNotFound();
   } catch (err) {
     console.error(err);

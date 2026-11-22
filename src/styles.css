@@ -209,3 +209,75 @@ mark { background: color-mix(in srgb, var(--retenir) 30%, transparent); color: i
 .prose :is(p, li, td) .katex .katex-base:has(.mfrac) { padding: .18em 0; }
 .prose td .katex { white-space: nowrap; }
 .katex-display > .katex { white-space: nowrap; }
+
+
+/* --- boutons secondaires */
+.btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+:root[data-theme='dark'] .btn--ghost { color: var(--text); }
+@media (prefers-color-scheme: dark) { :root[data-theme='auto'] .btn--ghost { color: var(--text); } }
+
+/* --- réglages */
+.settings { max-width: var(--maxw); margin: 0 auto; padding: .5rem 1rem 3rem; }
+.settings .card-block { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); margin: 1rem 0; }
+.settings h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.len-set { border: 0; margin: .6rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.opt { display: flex; gap: .55rem; align-items: center; padding: .35rem 0; cursor: pointer; }
+.custom-len { display: grid; gap: .3rem; margin: .4rem 0 0 1.7rem; }
+.custom-len input { width: 6rem; font: inherit; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.len-err { color: var(--danger); margin: .4rem 0 0; }
+
+/* --- entraînement */
+.practice { max-width: var(--maxw); margin: 0 auto; padding: .5rem 1rem 5.5rem; }
+.practice-cta { margin: .8rem 0 0; }
+.ex-types { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.ex-type { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; align-items: center; padding: .9rem 1rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+.ex-type-body { flex: 1; min-width: 12rem; }
+.ex-type h2 { margin: 0 0 .3rem; font-size: 1.15rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.ex-type p { margin: .2rem 0; }
+.ex-ex { font-size: .92rem; }
+.stars { letter-spacing: .05em; color: var(--retenir); font-weight: 700; }
+.stars .off { color: var(--line); }
+
+.serie-head { margin-bottom: 1rem; }
+.serie-progress { font-weight: 700; margin: .3rem 0; }
+.serie-bar { height: .4rem; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.serie-bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.ex-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1.1rem 1.2rem; }
+.ex-title { font-size: 1.25rem; margin: 0 0 .6rem; }
+.ex-display { margin: .6rem 0; overflow-x: auto; }
+.ex-form { font-size: .92rem; }
+.ex-input { margin: 1rem 0; }
+.ex-help { font-size: .85rem; margin: .35rem 0 0; }
+.choices { display: grid; gap: .45rem; }
+@media (min-width: 540px) { .choices { grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); } }
+.choice { font: inherit; color: inherit; background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: .7rem .8rem; cursor: pointer; text-align: center; }
+.choice[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); font-weight: 700; }
+.num-in { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-weight: 700; }
+.num-in input { font: inherit; width: 8rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.ival-in { display: grid; gap: .6rem; }
+.ival-part { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.bracket { width: 2.5rem; height: 2.5rem; border-radius: 8px; border: 2px solid var(--accent); background: var(--bg); color: var(--accent-ink); font: 700 1.25rem/1 var(--font); cursor: pointer; }
+.bound-wrap { display: flex; gap: .2rem; align-items: center; }
+.bound { font: inherit; width: 6.5rem; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.inf { font: inherit; font-size: .85rem; border: 1px dashed var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: .25rem .4rem; cursor: pointer; }
+.sep { font-weight: 700; color: var(--muted); }
+.ival-tools { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ex-main-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.fb { margin: .6rem 0 0; padding: .55rem .7rem; border-radius: 8px; }
+.fb--ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.fb--no, .fb--miss { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+.fb--soft { background: var(--surface-2); }
+.ex-hint, .ex-sol, .ex-offer { margin: .9rem 0 0; padding: .7rem .8rem; border-radius: 10px; background: var(--surface-2); }
+.ex-sol { border-left: 4px solid var(--ok); }
+.ex-offer { border-left: 4px solid var(--accent); }
+.ex-label { font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 .3rem; }
+.ex-expected { margin-top: .5rem; }
+.serie-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 0; }
+.serie-recap { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem 1.2rem 1.4rem; text-align: center; }
+.recap-stars { font-size: 2rem; margin: .3rem 0; }
+
+/* Bouton « quitter la série » : clairement distinct de « Question suivante »
+   (emplacement en bas, style de lien discret, libellé explicite). */
+.ex-quit-wrap { margin: 1.6rem 0 0; text-align: center; }
+.btn-quit-series { appearance: none; background: none; border: 0; color: var(--muted); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: .4rem .6rem; }
+.btn-quit-series:hover { color: var(--danger); }

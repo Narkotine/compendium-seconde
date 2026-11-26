@@ -9,7 +9,7 @@ Compendium de maths — seconde générale et technologique (programme BO n° 14
 5. [Inégalités, équations et inéquations](05-inegalites-equations-inequations/cours-et-exercices.md)
 6. [Vecteurs](06-vecteurs/cours-et-exercices.md)
 7. [Repérage et coordonnées de vecteurs](07-vecteurs-coordonnees/cours-et-exercices.md)
-8. Droites du plan *(à rédiger)*
+8. [Droites du plan](08-droites-du-plan/cours-et-exercices.md)
 9. Fonctions : définitions et représentations *(à rédiger)*
 10. Variations et extremums *(à rédiger)*
 11. Fonctions affines et tableaux de signes *(à rédiger)*

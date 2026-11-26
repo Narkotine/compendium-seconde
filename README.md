@@ -26,7 +26,7 @@ Découpage par sujet, numéroté comme au collège. Chaque dossier contient un `
 | Algèbre | `05-inegalites-equations-inequations/` | Inégalités, équations et inéquations | **v0.1** |
 | Géométrie | `06-vecteurs/` | Vecteurs | **v0.1** |
 | Géométrie | `07-vecteurs-coordonnees/` | Repérage et coordonnées de vecteurs | **v0.1** |
-| Géométrie | `08-droites-du-plan/` | Droites du plan | plan |
+| Géométrie | `08-droites-du-plan/` | Droites du plan | **v0.1** |
 | Fonctions | `09-fonctions-generalites/` | Fonctions : définitions et représentations | plan |
 | Fonctions | `10-variations-extremums/` | Variations et extremums | plan |
 | Fonctions | `11-fonctions-affines-signes/` | Fonctions affines et tableaux de signes | plan |

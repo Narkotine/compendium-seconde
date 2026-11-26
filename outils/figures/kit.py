@@ -86,3 +86,31 @@ def write(dirpath, name, content):
     os.makedirs(dirpath, exist_ok=True)
     with open(os.path.join(dirpath, name), 'w', encoding='utf-8') as f: f.write(content)
     print('écrit', os.path.join(dirpath, name))
+
+def vtext(x, y, parts, size=16, c=INK, anchor='middle', weight='bold'):
+    """Texte avec flèches de vecteur au-dessus de certains morceaux. parts : liste de (texte, fleche) ; largeur estimée."""
+    cw = size * 0.58
+    widths = [max(1, len(t)) * cw for t, _ in parts]
+    tot = sum(widths)
+    x0 = x - tot / 2 if anchor == 'middle' else (x - tot if anchor == 'end' else x)
+    out = []; cx = x0
+    for (t, f), w in zip(parts, widths):
+        out.append(text(cx + w / 2, y, t, size, c, 'middle', weight, italic=f))
+        if f:
+            yy = y - size * 0.95
+            out.append(line((cx + 1, yy), (cx + w - 3, yy), c, 1.2))
+            out.append(poly([(cx + w - 1, yy), (cx + w - 6, yy - 3), (cx + w - 6, yy + 3)], c, c, 0.8))
+        cx += w
+    return '\n'.join(out)
+
+def vparts(s):
+    """'2|u' → [('2', False), ('u', True)] ; 'u|+|v' : les morceaux d’indice impair… plus simple : '~' marque un vecteur. Ex. '2 ~u', '~u + ~v', '~AB'."""
+    out = []
+    for tok in s.split(' '):
+        if tok.startswith('~'):
+            pre = ''
+            out.append((tok[1:], True))
+        else:
+            out.append((tok, False))
+        out.append((' ', False))
+    return [p for p in out[:-1] if p[0] != ' ' or True]

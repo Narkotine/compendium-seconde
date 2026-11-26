@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 244" width="380" height="244" font-family="Arial, Helvetica, sans-serif">
+<title>Avec deux vecteurs i (1 carreau vers la droite) et j (1 carreau vers le haut), le vecteur w s’écrit w = 3i + 2j : 3 pas de i, puis 2 pas de j</title>
+<rect width="380" height="244" fill="white"/>
+<line x1="20" y1="224" x2="20" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="54" y1="224" x2="54" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="88" y1="224" x2="88" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="122" y1="224" x2="122" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="156" y1="224" x2="156" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="190" y1="224" x2="190" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="224" y1="224" x2="224" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="258" y1="224" x2="258" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="292" y1="224" x2="292" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="326" y1="224" x2="326" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="360" y1="224" x2="360" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="224" x2="360" y2="224" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="190" x2="360" y2="190" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="156" x2="360" y2="156" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="122" x2="360" y2="122" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="88" x2="360" y2="88" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="54" x2="360" y2="54" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="20" x2="360" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="54" y1="190" x2="76" y2="190" stroke="#1f4e79" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="88,190 76,195.4 76,184.6" fill="#1f4e79" stroke="#1f4e79" stroke-width="1" stroke-linejoin="round"/>
+<text x="71" y="210" font-size="16" fill="#1f4e79" text-anchor="middle" font-weight="bold" font-style="italic">i</text>
+<line x1="67.4" y1="194.8" x2="72.6" y2="194.8" stroke="#1f4e79" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="74.6,194.8 69.6,191.8 69.6,197.8" fill="#1f4e79" stroke="#1f4e79" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="54" y1="190" x2="54" y2="168" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="54,156 59.4,168 48.6,168" fill="#2e7d32" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<text x="38" y="173" font-size="16" fill="#2e7d32" text-anchor="middle" font-weight="bold" font-style="italic">j</text>
+<line x1="34.4" y1="157.8" x2="39.6" y2="157.8" stroke="#2e7d32" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="41.6,157.8 36.6,154.8 36.6,160.8" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="156" y1="190" x2="246" y2="190" stroke="#1f4e79" stroke-width="2" stroke-linecap="round"/>
+<polygon points="258,190 246,195.4 246,184.6" fill="#1f4e79" stroke="#1f4e79" stroke-width="1" stroke-linejoin="round"/>
+<line x1="258" y1="190" x2="258" y2="134" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<polygon points="258,122 263.4,134 252.6,134" fill="#2e7d32" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<line x1="156" y1="190" x2="248" y2="128.7" stroke="#c0392b" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="258,122 251,133.1 245,124.2" fill="#c0392b" stroke="#c0392b" stroke-width="1" stroke-linejoin="round"/>
+<text x="195" y="146" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold" font-style="italic">w</text>
+<line x1="191.4" y1="130.8" x2="196.6" y2="130.8" stroke="#c0392b" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="198.6,130.8 193.6,127.8 193.6,133.8" fill="#c0392b" stroke="#c0392b" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="198.9" y="210.4" font-size="14" fill="#1f4e79" text-anchor="middle" font-weight="bold">3</text>
+<text x="207" y="210.4" font-size="14" fill="#1f4e79" text-anchor="middle" font-weight="bold"> </text>
+<text x="215.1" y="210.4" font-size="14" fill="#1f4e79" text-anchor="middle" font-weight="bold" font-style="italic">i</text>
+<line x1="212.1" y1="197.1" x2="216.2" y2="197.1" stroke="#1f4e79" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="218.2,197.1 213.2,194.1 213.2,200.1" fill="#1f4e79" stroke="#1f4e79" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="272.3" y="156" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="bold">2</text>
+<text x="280.4" y="156" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="bold"> </text>
+<text x="288.5" y="156" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="bold" font-style="italic">j</text>
+<line x1="285.4" y1="142.7" x2="289.6" y2="142.7" stroke="#2e7d32" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="291.6,142.7 286.6,139.7 286.6,145.7" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="151.3" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold" font-style="italic">w</text>
+<line x1="147.7" y1="38.8" x2="153" y2="38.8" stroke="#c0392b" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="155,38.8 150,35.8 150,41.8" fill="#c0392b" stroke="#c0392b" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="160.6" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold"> </text>
+<text x="169.9" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold">=</text>
+<text x="179.2" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold"> </text>
+<text x="188.4" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold">3</text>
+<text x="197.7" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold"> </text>
+<text x="207" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold" font-style="italic">i</text>
+<line x1="203.4" y1="38.8" x2="208.6" y2="38.8" stroke="#c0392b" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="210.6,38.8 205.6,35.8 205.6,41.8" fill="#c0392b" stroke="#c0392b" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="216.3" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold"> </text>
+<text x="225.6" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text>
+<text x="234.8" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold"> </text>
+<text x="244.1" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold">2</text>
+<text x="253.4" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold"> </text>
+<text x="262.7" y="54" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold" font-style="italic">j</text>
+<line x1="259" y1="38.8" x2="264.3" y2="38.8" stroke="#c0392b" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="266.3,38.8 261.3,35.8 261.3,41.8" fill="#c0392b" stroke="#c0392b" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>

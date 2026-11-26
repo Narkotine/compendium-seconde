@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 312" width="584" height="312" font-family="Arial, Helvetica, sans-serif">
+<title>Triangle ABC translaté en A′B′C′ par la translation de vecteur u : chaque point glisse de 8 carreaux vers la droite et de 3 vers le haut ; les flèches AA′, BB′, CC′ sont parallèles, de même sens et de même longueur</title>
+<rect width="584" height="312" fill="white"/>
+<line x1="20" y1="292" x2="20" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="54" y1="292" x2="54" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="88" y1="292" x2="88" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="122" y1="292" x2="122" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="156" y1="292" x2="156" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="190" y1="292" x2="190" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="224" y1="292" x2="224" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="258" y1="292" x2="258" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="292" y1="292" x2="292" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="326" y1="292" x2="326" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="360" y1="292" x2="360" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="394" y1="292" x2="394" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="428" y1="292" x2="428" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="462" y1="292" x2="462" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="496" y1="292" x2="496" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="530" y1="292" x2="530" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="564" y1="292" x2="564" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="292" x2="564" y2="292" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="258" x2="564" y2="258" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="224" x2="564" y2="224" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="190" x2="564" y2="190" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="156" x2="564" y2="156" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="122" x2="564" y2="122" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="88" x2="564" y2="88" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="54" x2="564" y2="54" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="20" x2="564" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<polygon points="54,258 156,258 88,156" fill="#dbe8f5" stroke="#1f4e79" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="326,156 428,156 360,54" fill="#e3f1e4" stroke="#1f4e79" stroke-width="2" stroke-linejoin="round"/>
+<line x1="54" y1="258" x2="326" y2="156" stroke="#666" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="156" y1="258" x2="428" y2="156" stroke="#666" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="88" y1="156" x2="360" y2="54" stroke="#666" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="54" y1="258" x2="314.8" y2="160.2" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="326,156 316.7,165.3 312.9,155.2" fill="#c0392b" stroke="#c0392b" stroke-width="1" stroke-linejoin="round"/>
+<text x="190" y="227" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="bold" font-style="italic">u</text>
+<line x1="186.4" y1="211.8" x2="191.6" y2="211.8" stroke="#c0392b" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="193.6,211.8 188.6,208.8 188.6,214.8" fill="#c0392b" stroke="#c0392b" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="54" cy="258" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="40" y="274" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="326" cy="156" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="332" y="174" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">A′</text>
+<circle cx="156" cy="258" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="160" y="276" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="428" cy="156" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="436" y="174" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">B′</text>
+<circle cx="88" cy="156" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="76" y="150" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">C</text>
+<circle cx="360" cy="54" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="352" y="46" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">C′</text>
+<text x="407.6" y="217.2" font-size="13" fill="#c0392b" text-anchor="start" font-weight="normal">Chaque point glisse :</text>
+<text x="407.6" y="241" font-size="13" fill="#c0392b" text-anchor="start" font-weight="normal">8 vers la droite, 3 vers le haut</text>
+</svg>

@@ -24,7 +24,7 @@ Découpage par sujet, numéroté comme au collège. Chaque dossier contient un `
 | Nombres et calculs | `03-puissances-racines/` | Puissances, racines carrées, calcul numérique | **v0.1** |
 | Algèbre | `04-calcul-litteral/` | Calcul littéral et expressions algébriques | **v0.1** |
 | Algèbre | `05-inegalites-equations-inequations/` | Inégalités, équations et inéquations | **v0.1** |
-| Géométrie | `06-vecteurs/` | Vecteurs | plan |
+| Géométrie | `06-vecteurs/` | Vecteurs | **v0.1** |
 | Géométrie | `07-vecteurs-coordonnees/` | Repérage et coordonnées de vecteurs | plan |
 | Géométrie | `08-droites-du-plan/` | Droites du plan | plan |
 | Fonctions | `09-fonctions-generalites/` | Fonctions : définitions et représentations | plan |

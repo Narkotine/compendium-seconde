@@ -1,7 +1,7 @@
 # 6. Vecteurs — plan du chapitre
 
 - Partie du programme : **Géométrie** (BO n° 14 du 2 avril 2026).
-- Statut : **à rédiger**.
+- Statut : **RÉDIGÉ (v0.1) — voir cours-et-exercices.md**.
 - Format : `cours-et-exercices.md` + `figures/*.svg` (convention du README, § 3).
 
 ## Sections prévues

@@ -6,7 +6,7 @@ Compendium de maths — seconde générale et technologique (programme BO n° 14
 2. [Arithmétique : multiples, diviseurs, parité](02-arithmetique/cours-et-exercices.md)
 3. [Puissances, racines carrées, calcul numérique](03-puissances-racines/cours-et-exercices.md)
 4. [Calcul littéral et expressions algébriques](04-calcul-litteral/cours-et-exercices.md)
-5. Inégalités, équations et inéquations *(à rédiger)*
+5. [Inégalités, équations et inéquations](05-inegalites-equations-inequations/cours-et-exercices.md)
 6. Vecteurs *(à rédiger)*
 7. Repérage et coordonnées de vecteurs *(à rédiger)*
 8. Droites du plan *(à rédiger)*

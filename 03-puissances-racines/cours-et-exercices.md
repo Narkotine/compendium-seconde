@@ -89,7 +89,7 @@ print(premiere_puissance_au_dessus(1.05, 2))   # affiche 15
 
 **Contrôle.** Les valeurs encadrent bien le seuil : la puissance précédente est du « mauvais côté », la suivante du « bon côté ».
 
-> *Passerelle vers la première (★★★, hors programme de seconde).* En première, on note $u(n) = u(0) \times q^n$ la valeur au bout de $n$ étapes quand on multiplie à chaque étape par $q$ : c’est une **suite géométrique**. Avec un capital de départ $u(0) = 1\,000$ € et $q = 1{,}05$, le programme ci-dessus trouve le premier $n$ tel que $u(n) > 2\,000$ ; c’est exactement un « problème de seuil » de première.
+*Passerelle vers la première (★★★, hors programme de seconde).* En première, on note $u(n) = u(0) \times q^n$ la valeur au bout de $n$ étapes quand on multiplie à chaque étape par $q$ : c’est une **suite géométrique**. Avec un capital de départ $u(0) = 1\,000$ € et $q = 1{,}05$, le programme ci-dessus trouve le premier $n$ tel que $u(n) > 2\,000$ ; c’est exactement un « problème de seuil » de première.
 
 ---
 

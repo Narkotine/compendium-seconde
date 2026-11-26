@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" font-family="Arial, Helvetica, sans-serif">
+<title>Huit jetons rangés en 4 colonnes de 2, rien ne reste : 8 = 2 × 4 est pair. Neuf jetons : 4 colonnes de 2 et un jeton seul : 9 = 2 × 4 + 1 est impair</title>
+<rect width="640" height="210" fill="white"/>
+<circle cx="130" cy="50" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="130" cy="78" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="158" cy="50" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="158" cy="78" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="186" cy="50" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="186" cy="78" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="214" cy="50" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="214" cy="78" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="172" y="130" font-size="17" fill="#222" text-anchor="middle" font-weight="bold">8 = 2 × 4</text>
+<text x="172" y="152" font-size="13" fill="#666" text-anchor="middle" font-weight="normal">pair : rangé par 2, rien ne reste</text>
+<circle cx="430" cy="50" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="430" cy="78" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="458" cy="50" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="458" cy="78" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="486" cy="50" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="486" cy="78" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="514" cy="50" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="514" cy="78" r="10" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<circle cx="542" cy="50" r="10" fill="#fdebd0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="486" y="130" font-size="17" fill="#222" text-anchor="middle" font-weight="bold">9 = 2 × 4 + 1</text>
+<text x="486" y="152" font-size="13" fill="#666" text-anchor="middle" font-weight="normal">impair : il reste 1 jeton</text>
+<text x="320" y="26" font-size="15" fill="#1f4e79" text-anchor="middle" font-weight="bold">Pair : n = 2k     Impair : n = 2k + 1     (k entier)</text>
+</svg>

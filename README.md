@@ -20,7 +20,7 @@ Découpage par sujet, numéroté comme au collège. Chaque dossier contient un `
 | Thème (navigation) | Dossier | Chapitre | Statut |
 |---|---|---|---|
 | Nombres et calculs | `01-nombres-reels-intervalles/` | Nombres réels et intervalles | **pilote v0.1.1** |
-| Nombres et calculs | `02-arithmetique/` | Arithmétique : multiples, diviseurs, parité | plan |
+| Nombres et calculs | `02-arithmetique/` | Arithmétique : multiples, diviseurs, parité | **v0.1** |
 | Nombres et calculs | `03-puissances-racines/` | Puissances, racines carrées, calcul numérique | plan |
 | Algèbre | `04-calcul-litteral/` | Calcul littéral et expressions algébriques | plan |
 | Algèbre | `05-inegalites-equations-inequations/` | Inégalités, équations et inéquations | plan |

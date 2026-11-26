@@ -14,5 +14,5 @@ for f in files:
 html.append('</body></html>')
 d = tempfile.mkdtemp(); p = os.path.join(d, 'p.html'); open(p, 'w').write('\n'.join(html))
 subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-                '--window-size=1460,2600', '--virtual-time-budget=3000', f'--screenshot={out}', 'file://' + p], capture_output=True)
+                '--window-size=1460,2600', f'--screenshot={out}', 'file://' + p], capture_output=True, timeout=20)
 print(out)

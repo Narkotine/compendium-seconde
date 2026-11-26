@@ -62,7 +62,7 @@ for (const ch of chapters) {
       if (math.length) warn(`L${i + 1} : « | » dans une formule de tableau (casse les colonnes)`);
     }
   });
-  const straight = (md.replace(/```[\s\S]*?```/g, '').replace(/\$[^$]*\$/g, '').match(/[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/g) || []).length;
+  const straight = (md.replace(/```[\s\S]*?```/g, '').replace(/\$\$[\s\S]*?\$\$/g, '').replace(/\$[^$]*\$/g, '').match(/[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/g) || []).length;
   if (straight) warn(`${straight} apostrophe(s) droite(s) ' (convention : ’)`);
   // Corrigés
   const m = md.search(/^## .*Corrig/m);

@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Recalcule les résultats du chapitre 07 (vecteurs et coordonnées). Usage : python3 outils/relecture/check-07.py"""
+import sympy as sp
+from sympy import Matrix as M, Rational as R, sqrt
+ok = 0; bad = []
+def chk(label, cond):
+    global ok
+    if cond: ok += 1
+    else: bad.append(label)
+def v(*c): return M([sp.nsimplify(x) for x in c])
+V = lambda A, B: B - A
+mid = lambda A, B: (A + B) / 2
+det = lambda u, w: u[0]*w[1] - u[1]*w[0]
+d2 = lambda A, B: (B - A).dot(B - A)
+x, y, m = sp.symbols('x y m', real=True)
+# Cours
+A, B, C = v(1,1), v(6,4), v(-2,3)
+chk('EG1', V(A,B) == v(5,3) and C + V(A,B) == v(3,6))
+A, B, C = v(-1,0), v(3,1), v(4,4); D = A + C - B
+chk('EG2', D == v(0,3) and mid(A,C) == mid(B,D) == v(R(3,2),2))
+u, w = v(2,-1), v(-3,4)
+chk('EG3', u + w == v(-1,3) and 3*u - 2*w == v(12,-11))
+A, B, C = v(1,2), v(5,4), v(3,8)
+chk('EG4', (d2(A,B), d2(B,C), d2(A,C)) == (20, 20, 40))
+A, B = v(-2,1), v(4,3)
+chk('EG5', mid(A,B) == v(1,2) and 2*B - A == v(10,5))
+chk('EG6', det(v(2,-3), v(-6,9)) == 0 and det(v(2,-3), v(4,6)) == 24 and det(v(2,3), v(4,6)) == 0)
+chk('EG7', det(V(v(-1,2), v(2,3)), V(v(-1,2), v(8,5))) == 0)
+chk('EG8', sp.solve(det(v(2,3), M([4, y-2])), y) == [8])
+A, B, C, D = v(-1,0), v(3,1), v(4,4), v(0,3)
+chk('EG9', V(A,B) == V(D,C) and det(V(A,B), V(A,D)) == 11 and d2(A,C) == 41 and d2(B,D) == 13 and d2(A,B) == 17 and d2(A,D) == 10)
+O = M([x, y]); s = sp.solve([d2(O, v(0,0)) - d2(O, v(4,0)), d2(O, v(0,0)) - d2(O, v(1,3))], [x, y])
+chk('+loin', s == {x: 2, y: 1} and R(1,2)*6*4*R(1,2) == 6)
+chk('fig-det', det(v(4,1), v(1,3)) == 11)
+# Types
+chk('A3', V(A,B) == V(D,C) == v(4,1) and V(A,D) == V(B,C) == v(1,3))
+chk('A5', sp.solve([2*x-1-5, 3-(y+1)], [x, y]) == {x: 3, y: 2})
+chk('B1', V(v(2,5), v(-1,3)) == v(-3,-2) and V(v(-4,0), v(1,-6)) == v(5,-6) and V(v(R(1,2),R(3,4)), v(2,R(-1,4))) == v(R(3,2),-1))
+u, w = v(3,-1), v(-2,4)
+chk('B2', (u+w, u-w, 2*u, -3*w, 2*u-3*w) == (v(1,3), v(5,-5), v(6,-2), v(6,-12), v(12,-14)))
+chk('B3', v(1,-2) + v(4,3) == v(5,1) and v(1,-2) - v(4,3) == v(-3,-5))
+A, B, C = v(-2,1), v(3,2), v(5,-1)
+chk('B4', A + C - B == v(0,-2) and mid(A,C) == v(R(3,2),0))
+A, B = v(1,2), v(4,-1)
+chk('B5', A + 3*V(A,B) == v(10,-7) and mid(A,B) == v(R(5,2),R(1,2)))
+chk('C1', [v(*c).norm() for c in [(3,4),(-5,12),(1,-1),(2,6)]] == [5, 13, sqrt(2), 2*sqrt(10)])
+chk('C2', d2(v(-1,2), v(3,-1)) == 25 and d2(v(2,2), v(-4,-6)) == 100 and d2(v(1,1), v(4,3)) == 13)
+A, B, C = v(1,1), v(7,1), v(4,5)
+chk('C3', (d2(A,B), d2(A,C), d2(B,C)) == (36, 25, 25))
+W = v(2,-1)
+chk('C4', d2(W, v(5,3)) == 25 and d2(W, v(-2,2)) == 25 and d2(W, v(6,1)) == 20)
+chk('C5', set(sp.solve((x-1)**2 + 9 - 25, x)) == {5, -3})
+chk('D1', mid(v(2,6), v(4,-2)) == v(3,2) and mid(v(-3,1), v(5,-4)) == v(1,R(-3,2)) and mid(v(R(1,2),1), v(R(3,2),-3)) == v(1,-1))
+chk('D2', 2*v(1,2) - v(3,-1) == v(-1,5))
+A, B, C, D = v(-2,1), v(1,3), v(4,2), v(1,0)
+chk('D3', mid(A,C) == mid(B,D) == v(1,R(3,2)) and det(V(A,B), V(A,C)) == -9)
+A, B, C = v(-1,3), v(5,1), v(3,-3); I, J = mid(A,B), mid(A,C)
+chk('D4', I == v(2,2) and J == v(1,0) and V(I,J) == v(-1,-2) and V(B,C) == v(-2,-4))
+chk('E1', det(v(2,3), v(6,9)) == 0 and det(v(-1,4), v(3,-12)) == 0 and det(v(5,2), v(2,1)) == 1 and det(v(R(3,2),-1), v(-3,2)) == 0)
+chk('E2', det(v(4,1), v(1,3)) == 11 and det(v(-2,5), v(3,-1)) == -13 and det(v(R(1,2),R(1,3)), v(3,2)) == 0)
+chk('E3', sp.solve(det(M([m,2]), v(3,6)), m) == [1] and set(sp.solve(det(M([m,4]), M([1,m])), m)) == {-2, 2})
+A, B, C, D = v(1,1), v(3,2), v(-1,5), v(7,9)
+chk('E4', det(V(A,B), V(C,D)) == 0 and det(V(A,B), V(A,C)) == 10)
+A, B, C, D = v(-2,-1), v(1,1), v(7,5), v(4,4)
+chk('E5', det(V(A,B), V(A,C)) == 0 and det(V(A,B), V(A,D)) == 3)
+A, B, C, D = v(1,-1), v(4,0), v(3,3), v(0,2)
+chk('F1', V(A,B) == V(D,C) and det(V(A,B), V(A,D)) == 10 and d2(A,B) == d2(A,D) == 10 and d2(A,C) == d2(B,D) == 20)
+A, B, C = v(2,3), v(5,-1), v(1,-4); D = A + C - B
+chk('F2', D == v(-2,0) and mid(A,C) == mid(B,D) == v(R(3,2),R(-1,2)))
+chk('F3', sp.solve(det(v(4,2), M([x,-1])), x) == [-2])
+A, B, C = v(-3,1), v(1,-1), v(2,4)
+chk('F4', A + (V(A,B)+V(A,C))/3 == v(0,R(4,3)) == (A+B+C)/3)
+# Atypiques
+chk('H1', V(v(1,4), v(3,1)) == v(2,-3))
+chk('H2', v(2,-3).norm() == sqrt(13))
+chk('H3', mid(v(2,4), v(6,0)) == v(4,2) and V(v(2,4), v(6,0))/2 == v(2,-2))
+chk('H4', det(v(2,3), v(4,6)) == 0 and 2*4 - 3*6 == -10)
+chk('I1', v(3,4).norm() == v(5,0).norm())
+a, b, k = sp.symbols('a b k', real=True); X = M(sp.symbols('x1 y1', real=True)); Y = M(sp.symbols('x2 y2', real=True))
+chk('I2', sp.simplify((k*X).norm() - sp.Abs(k)*X.norm()) == 0)
+chk('I3', sp.expand(det(Y, X) + det(X, Y)) == 0 and det(X, X) == 0 and sp.expand(det(k*X, Y) - k*det(X, Y)) == 0)
+chk('I4', det(v(2,1), v(1,3)) == 5 and sp.solve(list(a*v(2,1) + b*v(1,3) - v(5,10)), [a, b]) == {a: 1, b: 3})
+P = M([x, y]); chk('I5', sp.expand(d2(P, v(1,0)) - d2(P, v(3,4)) - 4*(x + 2*y - 6)) == 0 and 2 + 2*2 == 6)
+chk('J1', s == {x: 2, y: 1} and d2(v(2,1), v(1,3)) == d2(v(2,1), v(0,0)) == d2(v(2,1), v(4,0)) == 5)
+A, B, C = v(-2,1), v(2,3), v(4,-1); D = A + C - B
+chk('J2', (d2(A,B), d2(B,C), d2(A,C)) == (20, 20, 40) and D == v(0,-3))
+M0, M1 = v(1,2), v(4,6)
+chk('J3', V(M0,M1) == v(3,4) and M0 + 3*V(M0,M1) == v(10,14) and d2(M0, v(10,14)) == 225)
+A, B, C = v(1,1), v(5,2), v(2,4)
+chk('J4', 12 - 2 - 3 - R(3,2) == R(11,2) == abs(det(V(A,B), V(A,C)))/2)
+chk('K1', ((2+6)/2, (4+0)/2) == (4.0, 2.0))
+def alignes(xA, yA, xB, yB, xC, yC): return (xB - xA) * (yC - yA) - (xC - xA) * (yB - yA) == 0
+chk('K2', alignes(-2, -1, 1, 1, 7, 5) and not alignes(0, 0, 0.1, 0.3, 0.3, 0.9) and abs((0.1)*(0.9) - (0.3)*(0.3)) < 1e-15)
+sK = sp.solve([x**2 + y**2 - 10, (x-3)**2 + (y-1)**2 - 20], [x, y])
+chk('K3', set(sK) == {(1, -3), (-1, 3)})
+chk('K4', len([(i, j) for i in range(-5, 6) for j in range(-5, 6) if i*i + j*j == 25]) == 12)
+print(f'check-07 : {ok} justes, {len(bad)} faux', bad if bad else '')

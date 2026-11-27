@@ -1,7 +1,7 @@
 # 18. Algorithmique et programmation en Python — plan du chapitre
 
 - Partie du programme : **Parties transversales** (BO n° 14 du 2 avril 2026).
-- Statut : **à rédiger (chapitre de référence)**.
+- Statut : **RÉDIGÉ (v0.1) — voir cours-et-exercices.md**.
 - Format : `cours-et-exercices.md` + `figures/*.svg` (convention du README, § 3).
 
 ## Sections prévues

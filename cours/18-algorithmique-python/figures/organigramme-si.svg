@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Arial, Helvetica, sans-serif">
+<title>Organigramme d’une instruction conditionnelle : on teste si x est positif ou nul ; si oui, y prend la valeur x ; sinon, y prend la valeur −x ; les deux branches se rejoignent et la fonction renvoie y, la distance de x à zéro</title>
+<rect width="560" height="300" fill="white"/>
+<rect x="200" y="20" width="160" height="40" rx="6" fill="#eeeeee" stroke="#666" stroke-width="1.6"/>
+<text x="280" y="45" font-size="14" fill="#222" text-anchor="middle" font-family="Courier New, monospace">x = ...</text>
+<line x1="280" y1="60" x2="280" y2="84" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="280,92 276.4,84 283.6,84" fill="#222" stroke="#222" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="280,92 380,130 280,168 180,130" fill="#fdebd0" stroke="#c0392b" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="280" y="135" font-size="13" fill="#222" text-anchor="middle" font-family="Courier New, monospace">x &gt;= 0 ?</text>
+<line x1="180" y1="130" x2="118" y2="130" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="110,130 118,126.4 118,133.6" fill="#222" stroke="#222" stroke-width="1" stroke-linejoin="round"/>
+<text x="150" y="120" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">non</text>
+<line x1="380" y1="130" x2="442" y2="130" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="450,130 442,133.6 442,126.4" fill="#222" stroke="#222" stroke-width="1" stroke-linejoin="round"/>
+<text x="410" y="120" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">oui</text>
+<rect x="20" y="110" width="90" height="40" rx="6" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="65" y="135" font-size="14" fill="#222" text-anchor="middle" font-family="Courier New, monospace">y = -x</text>
+<rect x="450" y="110" width="90" height="40" rx="6" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="495" y="135" font-size="14" fill="#222" text-anchor="middle" font-family="Courier New, monospace">y = x</text>
+<polyline points="65,150 65,220 270,220" fill="none" stroke="#222" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="495,150 495,220 290,220" fill="none" stroke="#222" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="280" y1="220" x2="280" y2="232" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="280,240 276.4,232 283.6,232" fill="#222" stroke="#222" stroke-width="1" stroke-linejoin="round"/>
+<rect x="200" y="240" width="160" height="40" rx="6" fill="#eeeeee" stroke="#666" stroke-width="1.6"/>
+<text x="280" y="265" font-size="14" fill="#222" text-anchor="middle" font-family="Courier New, monospace">return y</text>
+</svg>

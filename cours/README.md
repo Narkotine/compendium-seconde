@@ -2,8 +2,8 @@
 
 Cours structurés pour la classe de **seconde** (lycée), dans l’esprit du compendium collège : cours **développés mais compacts**, compréhensibles par un élève de niveau moyen, avec figures SVG, exemples guidés, erreurs fréquentes, exercices progressifs et corrigés détaillés.
 
-- **Projet séparé.** Contenu ici (`/workspace/compendium-seconde`), future appli dans `/workspace/compendium-seconde-app` (**pas encore créée**). Aucun code partagé avec le collège (`compendium-maths`, `compendium-maths-repo`) ni avec le primaire : pas de lien symbolique, pas d’import de leurs dossiers. Les outils de `outils/` sont écrits pour ce projet ou recopiés-adaptés (l’idée, pas le lien).
-- **Rien n’est publié.** Ni dépôt distant, ni push, ni déploiement sans le feu vert explicite de Nguhma (voir § 7).
+- **Projet séparé.** Contenu ici (`/workspace/compendium-seconde`), appli dans `/workspace/compendium-seconde-app` (créée le 24/10/2026, voir § 6). Aucun code partagé avec le collège (`compendium-maths`, `compendium-maths-repo`) ni avec le primaire : pas de lien symbolique, pas d’import de leurs dossiers. Les outils de `outils/` sont écrits pour ce projet ou recopiés-adaptés (l’idée, pas le lien).
+- **État de la publication (27/11/2026).** Le site « Maths Seconde » v0.1.0 a été publié une fois, **avec l’accord de Nguhma**, le 24/10/2026 (dépôt `Narkotine/compendium-seconde`, branche `gh-pages`) : il ne contient que le chapitre 01 et la fiche 19. Les chapitres **02 à 18** (v0.1, rédigés le 27/11/2026) sont **uniquement locaux** : ni push, ni publication. Ce dossier de rédaction n’a pas de dépôt distant. Toute nouvelle publication attend le feu vert explicite de Nguhma (voir § 7).
 
 ## 1. Programme de référence
 
@@ -20,23 +20,23 @@ Découpage par sujet, numéroté comme au collège. Chaque dossier contient un `
 | Thème (navigation) | Dossier | Chapitre | Statut |
 |---|---|---|---|
 | Nombres et calculs | `01-nombres-reels-intervalles/` | Nombres réels et intervalles | **pilote v0.1.1** |
-| Nombres et calculs | `02-arithmetique/` | Arithmétique : multiples, diviseurs, parité | plan |
-| Nombres et calculs | `03-puissances-racines/` | Puissances, racines carrées, calcul numérique | plan |
-| Algèbre | `04-calcul-litteral/` | Calcul littéral et expressions algébriques | plan |
-| Algèbre | `05-inegalites-equations-inequations/` | Inégalités, équations et inéquations | plan |
-| Géométrie | `06-vecteurs/` | Vecteurs | plan |
-| Géométrie | `07-vecteurs-coordonnees/` | Repérage et coordonnées de vecteurs | plan |
-| Géométrie | `08-droites-du-plan/` | Droites du plan | plan |
-| Fonctions | `09-fonctions-generalites/` | Fonctions : définitions et représentations | plan |
-| Fonctions | `10-variations-extremums/` | Variations et extremums | plan |
-| Fonctions | `11-fonctions-affines-signes/` | Fonctions affines et tableaux de signes | plan |
-| Fonctions | `12-fonctions-de-reference/` | Fonctions de référence | plan |
-| Données et hasard | `13-information-chiffree/` | Proportions et évolutions | plan |
-| Données et hasard | `14-statistiques-descriptives/` | Statistiques à une variable | plan |
-| Données et hasard | `15-tableaux-croises/` | Croisement de deux variables qualitatives | plan |
-| Données et hasard | `16-probabilites-conditionnelles/` | Probabilités et probabilités conditionnelles | plan |
-| Outils transversaux | `17-ensembles-et-logique/` | Vocabulaire ensembliste et logique | plan |
-| Outils transversaux | `18-algorithmique-python/` | Algorithmique et programmation en Python | plan |
+| Nombres et calculs | `02-arithmetique/` | Arithmétique : multiples, diviseurs, parité | **v0.1** |
+| Nombres et calculs | `03-puissances-racines/` | Puissances, racines carrées, calcul numérique | **v0.1** |
+| Algèbre | `04-calcul-litteral/` | Calcul littéral et expressions algébriques | **v0.1** |
+| Algèbre | `05-inegalites-equations-inequations/` | Inégalités, équations et inéquations | **v0.1** |
+| Géométrie | `06-vecteurs/` | Vecteurs | **v0.1** |
+| Géométrie | `07-vecteurs-coordonnees/` | Repérage et coordonnées de vecteurs | **v0.1** |
+| Géométrie | `08-droites-du-plan/` | Droites du plan | **v0.1** |
+| Fonctions | `09-fonctions-generalites/` | Fonctions : définitions et représentations | **v0.1** |
+| Fonctions | `10-variations-extremums/` | Variations et extremums | **v0.1** |
+| Fonctions | `11-fonctions-affines-signes/` | Fonctions affines et tableaux de signes | **v0.1** |
+| Fonctions | `12-fonctions-de-reference/` | Fonctions de référence | **v0.1** |
+| Données et hasard | `13-information-chiffree/` | Proportions et évolutions | **v0.1** |
+| Données et hasard | `14-statistiques-descriptives/` | Statistiques à une variable | **v0.1** |
+| Données et hasard | `15-tableaux-croises/` | Croisement de deux variables qualitatives | **v0.1** |
+| Données et hasard | `16-probabilites-conditionnelles/` | Probabilités et probabilités conditionnelles | **v0.1** |
+| Outils transversaux | `17-ensembles-et-logique/` | Vocabulaire ensembliste et logique | **v0.1** |
+| Outils transversaux | `18-algorithmique-python/` | Algorithmique et programmation en Python | **v0.1** |
 | Outils transversaux | `19-fiche-automatismes/` | Fiche Automatismes (rubriques officielles, colonne « encore évalué en 1re », 51 questions flash) | **rédigée v0.1** |
 
 Les « Automatismes » ne forment pas un chapitre de cours : ils ont une **fiche** (`19-fiche-automatismes/`, rubriques officielles, colonne « encore évalué en 1re », questions flash étiquetées [2de] / [1re]) et un mode **« Rituels »** dans l’appli, conçu comme entraînement à l’épreuve anticipée de première (`PLAN-APPLI.md`, § 2 bis). Décision du 20/10/2026.
@@ -114,7 +114,7 @@ Générées par script : `outils/figures/gen-NN-*.py`, avec la boîte à outils 
 
 Pipeline : 1. relire `PLAN.md` et le passage du BO ; 2. rédiger selon § 3 ; 3. générer et **regarder** les figures ; 4. exercices + corrigés 100 % ; 5. `check-NN.py` (0 faux) ; 6. `verifier-chapitre.js` (OK) ; 7. `apercu.js` + capture ; 8. relecture pédagogique ; 9. journal (§ 9). Sauvegarde `*.bak` avant toute réécriture d’un chapitre déjà validé ; jamais de `rm` avec joker.
 
-## 6. Future application (`/workspace/compendium-seconde-app`, non créée)
+## 6. Application (`/workspace/compendium-seconde-app`, créée le 24/10/2026)
 
 Proposition détaillée : `PLAN-APPLI.md`. Principes : PWA Vite + TypeScript hors ligne, contenu pré-rendu au build, navigation par thèmes, clair/sombre, exercices générés depuis une graine, tests de propriétés (2 000 graines par générateur et niveau) et tests de bout en bout dans Chrome sans interface. Idées techniques **recopiées** depuis l’appli collège, jamais importées.
 
@@ -123,7 +123,8 @@ Proposition détaillée : `PLAN-APPLI.md`. Principes : PWA Vite + TypeScript hor
 - Dépôt **`Narkotine/compendium-seconde`** sur GitHub, publication **GitHub Pages par la branche `gh-pages`** (script de publication local, comme `publish:gh` du collège : commit normal, jamais de force-push). Pas de GitHub Actions : le jeton `gh` n’a pas le scope `workflow`.
 - URL attendue : `https://narkotine.github.io/compendium-seconde/` → Vite `base: '/compendium-seconde/'`.
 - **Origine partagée** `narkotine.github.io` avec `compendium-maths` et `compendium-primaire` : toutes les clés `localStorage` / `sessionStorage` préfixées **`compendium-seconde.`**, `cacheId` Workbox **`compendium-seconde`** (caches `compendium-seconde-*`), portée du service worker limitée à `/compendium-seconde/`, aucune suppression de caches qui ne portent pas ce préfixe.
-- Aujourd’hui : aucun dépôt distant, aucun push, aucune publication.
+- Fait le 24/10/2026 (accord de Nguhma) : dépôt créé, première publication v0.1.0 (chapitre 01 et fiche 19 ; les autres chapitres affichés « en préparation »).
+- Depuis : commits **locaux** seulement dans l’appli (entraînement v0.2, synchronisation des chapitres 02 à 18) ; rien n’a été poussé ni publié. Prochaine publication : `npm run publish:gh`, **uniquement après relecture et accord de Nguhma**.
 
 ## 8. Décisions
 
@@ -150,3 +151,14 @@ Encore ouverts : validation du style et de la longueur du pilote, renvois vers l
 | 20/10/2026 | 01 Nombres réels et intervalles | v0.1 (pilote) | Rédigé au standard collège v0.3 : 9 exemples guidés, 2 démonstrations du programme, algorithme de balayage en Python, 8 SVG (`gen-01-nombres-reels.py`), 47 exercices (30 types + 17 atypiques), 100 % corrigés ; `check-01.py` : 59 résultats, 0 faux ; `verifier-chapitre.js` : OK ; aperçu sans erreur KaTeX |
 | 20/10/2026 | — | — | Comparaison avec les programmes de 1re hors spécialité (`COMPARAISON-PREMIERE.md`, textes dans `sources/`) |
 | 20/10/2026 | 19 Fiche Automatismes, 01, plans | v0.1 ; 01 v0.1.1 | Suggestions 1 à 6 intégrées : fiche Automatismes rédigée (30 automatismes, 51 questions flash, `check-19.py` 0 faux) ; mode Rituels (`PLAN-APPLI.md` § 2 bis) ; `plans-chapitres.py` : passerelles ★★★ (03, 05, 09, 11, 12, 13, 14, 16, 18), « Et en première ? » et lisibilité autonome (11, 13, 15, 16), § 5 diagrammes croisés (15) ; pilote 01 : « Et en première ? » au § 11 ; choix par défaut notés (§ 8) |
+| 24/10/2026 | Appli | v0.1.0 | PWA « Maths Seconde » créée (`compendium-seconde-app`, contenu importé par `git subtree`) ; publiée une fois sur GitHub Pages avec l’accord de Nguhma (chapitre 01 et fiche 19) |
+| 27/11/2026 | 02 à 09 | v0.1 | Rédigés sur le modèle du pilote, en local, à la demande de Nguhma (« commence le reste, en local ») : 45 exercices par chapitre (28 types, 17 atypiques), 100 % corrigés ; un commit local par chapitre ; `check-NN.py` 0 faux ; vérificateur OK ; aperçu sans erreur KaTeX |
+| 27/11/2026 | 10 Variations et extremums | v0.1 | 6 figures, 3 démonstrations, balayage, dichotomie, longueur de courbe ; `check-10.py` 32/0 |
+| 27/11/2026 | 11 Fonctions affines et signes | v0.1 | 7 figures, 3 démonstrations, 2 passerelles, « Et en première ? » ; `check-11.py` 50/0 |
+| 27/11/2026 | 12 Fonctions de référence | v0.1 | 9 figures, 4 démonstrations, 2 passerelles ; `check-12.py` 52/0 |
+| 27/11/2026 | 13 Proportions et évolutions | v0.1 | 6 figures, 3 passerelles, « Et en première ? » ; `check-13.py` 56/0 |
+| 27/11/2026 | 14 Statistiques à une variable | v0.1 | 6 figures, moyenne et écart type en Python, 2 passerelles ; `check-14.py` 48/0 |
+| 27/11/2026 | 15 Tableaux croisés | v0.1 | 5 figures, 2 algorithmes Python, « Et en première ? » ; données fictives ; `check-15.py` 43/0 |
+| 27/11/2026 | 16 Probabilités conditionnelles | v0.1 | 5 figures, simulation Python, problème des partis, 3 passerelles (probabilités totales signalées « hors attendu »), « Et en première ? » ; `check-16.py` 49/0 |
+| 27/11/2026 | 17 Ensembles et logique | v0.1 | Chapitre de référence : 5 figures, 8 exemples guidés, disjonction des cas et absurde rédigés ; `check-17.py` 38/0 |
+| 27/11/2026 | 18 Algorithmique et Python | v0.1 | Chapitre de référence : 4 figures, tableau de renvois aux algorithmes du programme, 3 passerelles ; `check-18.py` 47/0 (programmes exécutés) |

@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Recalcule les résultats du chapitre 11 (fonctions affines, signes). Usage : python3 outils/relecture/check-11.py"""
+import sympy as sp
+from sympy import Rational as R, Interval as I, oo, Union as U
+ok = 0; bad = []
+def chk(label, cond):
+    global ok
+    if cond: ok += 1
+    else: bad.append(label)
+x, a, b, m, p, t, n = sp.symbols('x a b m p t n', real=True)
+def sol(expr): return sp.solve_univariate_inequality(expr, x, relational=False)
+def aff(x1, y1, x2, y2):
+    mm = R(y2 - y1, x2 - x1); return mm, y1 - mm * x1
+chk('demo-taux', sp.simplify(((m*b + p) - (m*a + p))/(b - a) - m) == 0)
+chk('EG2', aff(2, 5, 6, -3) == (-2, 9))
+chk('EG3', aff(0, 32, 100, 212) == (R(9, 5), 32) and R(9,5)*37 + 32 == R(493, 5) and sp.solve(R(9,5)*x + 32 - 50, x) == [10])
+chk('EG4', sp.sqrt(2) < R(3, 2))
+chk('EG5', sol(-2*x + 6 > 0) == I.open(-oo, 3))
+chk('EG6', sol((2*x - 4)*(-x + 3) > 0) == I.open(2, 3))
+chk('EG7', sol((x + 2)/(x - 1) > 0) == U(I.open(-oo, -2), I.open(1, oo)))
+chk('EG8', sol(x**2 <= 4*x) == I(0, 4))
+chk('EG9', sol(2/(x - 3) < 1) == U(I.open(-oo, 3), I.open(5, oo)))
+g = 2*(x + 1)*(x - 3)
+chk('pass1', sp.solve(g, x) == [-1, 3] and g.subs(x, 1) == -8)
+T = lambda r: 0 if r <= 10000 else (R(1,5)*(r - 10000) if r <= 30000 else 4000 + R(2,5)*(r - 30000))
+chk('pass2', T(25000) == 3000 and R(3000, 25000) == R(12, 100))
+# Exercices
+chk('A1', sp.expand(2*(x - 3) + 1) == 2*x - 5)
+f = -3*x + 4
+chk('A2', (f.subs(x, 5) - f.subs(x, 1))/4 == -3 and (f.subs(x, 0) - f.subs(x, -2))/2 == -3)
+chk('A3', aff(1, 4, 3, 10) == (3, 1) and aff(-2, 5, 4, 2) == (R(-1, 2), 4))
+chk('A4', aff(0, 3, 2, -1) == (-2, 3) and -2*5 + 3 == -7)
+chk('A5', R(6,5)*25 + 3 == 33 and sp.solve(R(6,5)*x + 3 - 21, x) == [15])
+chk('B1', 1 - sp.sqrt(2) < 0)
+chk('B2', (-2*(-1) + 3, -2*4 + 3) == (5, -5))
+chk('B3', sp.pi > R(314, 100) and R(-1, 3) < R(-1, 4))
+chk('B4', sp.solve_univariate_inequality(2*a - 3 < 0, a, relational=False) == I.open(-oo, R(3, 2)))
+chk('C1', [sp.solve(e, x) for e in (3*x - 6, -2*x + 5, x/4 + 1, -x)] == [[2], [R(5, 2)], [-4], [0]])
+chk('C2', sol(4*x - 12 > 0) == I.open(3, oo) and sol(-3*x + 9 >= 0) == I(-oo, 3))
+chk('C3', aff(-1, 0, 0, 2) == (2, 2))
+chk('C4', sol(2 - x/3 < 0) == I.open(6, oo))
+chk('C5', sp.solve_univariate_inequality(6 + p >= 0, p, relational=False) == I(-6, oo))
+chk('D1/E1', sol((x - 1)*(x + 4) < 0) == I.open(-4, 1))
+chk('D2/E2', sol((2*x + 6)*(5 - x) >= 0) == I(-3, 5))
+chk('D3', sol(x*(3 - x) > 0) == I.open(0, 3))
+chk('D4/E4', sol((x - 2)/(x + 1) <= 0) == I.Lopen(-1, 2))
+chk('D5', sol((3 - x)/(2*x - 8) > 0) == I.open(3, 4) and sol((3 - x)/(2*x - 8) < 0) == U(I.open(-oo, 3), I.open(4, oo)))
+chk('E3', sol(x**2 - 9 > 0) == U(I.open(-oo, -3), I.open(3, oo)))
+chk('E5/H4', sol(3/(x + 2) >= 1) == I.Lopen(-2, 1) and R(3, -1) < 1)
+chk('F1', sp.solve(120 - 4*x - (2*x - 6), x) == [21] and 120 - 4*21 == 36 and 2*3 - 6 == 0)
+chk('F2', sp.solve(R(9,5)*x + 32 - x, x) == [-40] and sol(R(9,5)*x + 32 > x) == I.open(-40, oo))
+chk('F3', sol((x - 20)*(100 - x) > 0) == I.open(20, 100))
+chk('F4', [k for k in range(0, 10) if 10 + 4*k < 30] == [0, 1, 2, 3, 4])
+chk('H1', sol(-2*x + 6 > 0) == I.open(-oo, 3))
+chk('H3', (-5 - 1)*(-5 + 4) == 6)
+chk('I1c', (2 - 1)*(2 - 3) == -1)
+chk('I2', sp.simplify(m*(a + b)/2 + p - ((m*a + p) + (m*b + p))/2) == 0)
+chk('I3', sp.expand((x - 1)*(x - 5)) == x**2 - 6*x + 5 and sol(x**2 - 6*x + 5 < 0) == I.open(1, 5))
+chk('I5', sol((x - 2)**2*(x + 1) > 0) == U(I.open(-1, 2), I.open(2, oo)))
+chk('J1', T(8000) == 0 and T(40000) == 8000 and T(30000) == 4000 and T(31000) == 4400 and 31000 - 4400 - (30000 - 4000) == 600 and R(8000, 40000) == R(1, 5))
+gj = -(x - 1)*(x - 5)
+chk('J2', sp.expand(gj - (4 - (x - 3)**2)) == 0 and gj.subs(x, 3) == 4 and sol(gj > 0) == I.open(1, 5))
+h = -5*t**2 + 10*t + 15
+chk('J3', sp.expand(-5*(t + 1)*(t - 3) - h) == 0 and sp.solve_univariate_inequality(h >= 0, t, relational=False) == I(-1, 3)
+    and sp.solve_univariate_inequality(h > 15, t, relational=False) == I.open(0, 2))
+chk('J4', sol((2*x - 1)/(x + 3) <= 1) == I.Lopen(-3, 4))
+sg = lambda mm, pp, xx: '+' if mm*xx + pp > 0 else ('-' if mm*xx + pp < 0 else '0')
+chk('K1', [(xx, sg(2, -4, xx), sg(-1, 3, xx)) for xx in (1, 2, 3)] == [(1, '-', '+'), (2, '0', '+'), (3, '+', '0')])
+chk('K2', [(2*xx - 4)*(-xx + 3) for xx in (-5, 0, 2.5, 5)] == [-112, -12, 0.5, -12])
+chk('K3', sol((x + 2)*(3 - x) > 0) == I.open(-2, 3))
+q = (x - 1)/(4 - x)
+chk('K4', sol(q < 0) == U(I.open(-oo, 1), I.open(4, oo)) and sol(q > 0) == I.open(1, 4))
+print(f'check-11 : {ok} justes, {len(bad)} faux', bad if bad else '')

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280" font-family="Arial, Helvetica, sans-serif">
+<title>Rectangle de côtés a + b et c + d découpé en quatre rectangles d’aires ac, bc, ad et bd : (a + b)(c + d) = ac + ad + bc + bd</title>
+<rect width="560" height="280" fill="white"/>
+<rect x="90" y="50" width="200" height="120" rx="0" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6"/>
+<rect x="290" y="50" width="90" height="120" rx="0" fill="#e3f1e4" stroke="#1f4e79" stroke-width="1.6"/>
+<rect x="90" y="170" width="200" height="70" rx="0" fill="#fdebd0" stroke="#1f4e79" stroke-width="1.6"/>
+<rect x="290" y="170" width="90" height="70" rx="0" fill="#eeeeee" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="190" y="116" font-size="18" fill="#222" text-anchor="middle" font-weight="bold" font-style="italic">ac</text>
+<text x="335" y="116" font-size="18" fill="#222" text-anchor="middle" font-weight="bold" font-style="italic">bc</text>
+<text x="190" y="211" font-size="18" fill="#222" text-anchor="middle" font-weight="bold" font-style="italic">ad</text>
+<text x="335" y="211" font-size="18" fill="#222" text-anchor="middle" font-weight="bold" font-style="italic">bd</text>
+<line x1="90" y1="40" x2="90" y2="46" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="290" y1="40" x2="290" y2="46" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="90" y1="40" x2="290" y2="40" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="190" y="32" font-size="15" fill="#222" text-anchor="middle" font-weight="bold" font-style="italic">a</text>
+<line x1="290" y1="40" x2="290" y2="46" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="380" y1="40" x2="380" y2="46" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="290" y1="40" x2="380" y2="40" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="335" y="32" font-size="15" fill="#222" text-anchor="middle" font-weight="bold" font-style="italic">b</text>
+<line x1="80" y1="50" x2="80" y2="170" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="80" y1="50" x2="86" y2="50" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="80" y1="170" x2="86" y2="170" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="72" y="115" font-size="15" fill="#222" text-anchor="end" font-weight="bold" font-style="italic">c</text>
+<line x1="80" y1="170" x2="80" y2="240" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="80" y1="170" x2="86" y2="170" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="80" y1="240" x2="86" y2="240" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="72" y="210" font-size="15" fill="#222" text-anchor="end" font-weight="bold" font-style="italic">d</text>
+<text x="235" y="274" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="bold">(a + b)(c + d) = ac + ad + bc + bd</text>
+</svg>

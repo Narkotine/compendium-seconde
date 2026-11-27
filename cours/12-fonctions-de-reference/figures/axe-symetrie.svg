@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 286" width="252" height="286" font-family="Arial, Helvetica, sans-serif">
+<title>Parabole y = x² − 4x + 3 : la droite y = 3 la coupe aux points d’abscisses 0 et 4 ; l’axe de symétrie est la droite x = 2, à mi-chemin ; le sommet est (2 ; −1)</title>
+<rect width="252" height="286" fill="white"/>
+<line x1="24" y1="262" x2="24" y2="24" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="58" y1="262" x2="58" y2="24" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="92" y1="262" x2="92" y2="24" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="126" y1="262" x2="126" y2="24" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="160" y1="262" x2="160" y2="24" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="194" y1="262" x2="194" y2="24" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="228" y1="262" x2="228" y2="24" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="24" y1="262" x2="228" y2="262" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="24" y1="228" x2="228" y2="228" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="24" y1="194" x2="228" y2="194" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="24" y1="160" x2="228" y2="160" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="24" y1="126" x2="228" y2="126" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="24" y1="92" x2="228" y2="92" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="24" y1="58" x2="228" y2="58" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="24" y1="24" x2="228" y2="24" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="24" y1="194" x2="233.6" y2="194" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="241.6,194 233.6,197.6 233.6,190.4" fill="#222" stroke="#222" stroke-width="1" stroke-linejoin="round"/>
+<line x1="58" y1="262" x2="58" y2="18.4" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="58,10.4 61.6,18.4 54.4,18.4" fill="#222" stroke="#222" stroke-width="1" stroke-linejoin="round"/>
+<text x="24" y="209" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">−1</text>
+<text x="92" y="209" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">1</text>
+<text x="126" y="209" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">2</text>
+<text x="160" y="209" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">3</text>
+<text x="194" y="209" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">4</text>
+<text x="228" y="209" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">5</text>
+<text x="50" y="266" font-size="11" fill="#666" text-anchor="end" font-weight="normal">−2</text>
+<text x="50" y="232" font-size="11" fill="#666" text-anchor="end" font-weight="normal">−1</text>
+<text x="50" y="164" font-size="11" fill="#666" text-anchor="end" font-weight="normal">1</text>
+<text x="50" y="130" font-size="11" fill="#666" text-anchor="end" font-weight="normal">2</text>
+<text x="50" y="96" font-size="11" fill="#666" text-anchor="end" font-weight="normal">3</text>
+<text x="50" y="62" font-size="11" fill="#666" text-anchor="end" font-weight="normal">4</text>
+<text x="50" y="28" font-size="11" fill="#666" text-anchor="end" font-weight="normal">5</text>
+<text x="50" y="209" font-size="12" fill="#222" text-anchor="end" font-weight="bold">O</text>
+<polyline points="42.9,24.9 43.8,29.2 44.7,33.5 45.6,37.7 46.4,41.8 47.3,45.9 48.2,50 49.1,54 50,58 50.9,61.9 51.7,65.8 52.6,69.7 53.5,73.5 54.4,77.2 55.3,80.9 56.2,84.6 57,88.2 57.9,91.7 58.8,95.2 59.7,98.7 60.6,102.1 61.5,105.5 62.4,108.9 63.2,112.1 64.1,115.4 65,118.6 65.9,121.7 66.8,124.8 67.7,127.9 68.5,130.9 69.4,133.9 70.3,136.8 71.2,139.6 72.1,142.5 73,145.3 73.8,148 74.7,150.7 75.6,153.3 76.5,155.9 77.4,158.5 78.3,161 79.1,163.4 80,165.9 80.9,168.2 81.8,170.5 82.7,172.8 83.6,175 84.5,177.2 85.3,179.4 86.2,181.5 87.1,183.5 88,185.5 88.9,187.5 89.8,189.4 90.6,191.2 91.5,193 92.4,194.8 93.3,196.5 94.2,198.2 95.1,199.8 95.9,201.4 96.8,203 97.7,204.5 98.6,205.9 99.5,207.3 100.4,208.7 101.2,210 102.1,211.2 103,212.5 103.9,213.6 104.8,214.8 105.7,215.8 106.6,216.9 107.4,217.9 108.3,218.8 109.2,219.7 110.1,220.6 111,221.4 111.9,222.1 112.7,222.8 113.6,223.5 114.5,224.1 115.4,224.7 116.3,225.2 117.2,225.7 118,226.1 118.9,226.5 119.8,226.9 120.7,227.2 121.6,227.4 122.5,227.6 123.3,227.8 124.2,227.9 125.1,228 126,228 126.9,228 127.8,227.9 128.7,227.8 129.5,227.6 130.4,227.4 131.3,227.2 132.2,226.9 133.1,226.5 134,226.1 134.8,225.7 135.7,225.2 136.6,224.7 137.5,224.1 138.4,223.5 139.3,222.8 140.1,222.1 141,221.4 141.9,220.6 142.8,219.7 143.7,218.8 144.6,217.9 145.4,216.9 146.3,215.8 147.2,214.8 148.1,213.6 149,212.5 149.9,211.2 150.8,210 151.6,208.7 152.5,207.3 153.4,205.9 154.3,204.5 155.2,203 156.1,201.4 156.9,199.8 157.8,198.2 158.7,196.5 159.6,194.8 160.5,193 161.4,191.2 162.2,189.4 163.1,187.5 164,185.5 164.9,183.5 165.8,181.5 166.7,179.4 167.5,177.2 168.4,175 169.3,172.8 170.2,170.5 171.1,168.2 172,165.9 172.9,163.4 173.7,161 174.6,158.5 175.5,155.9 176.4,153.3 177.3,150.7 178.2,148 179,145.3 179.9,142.5 180.8,139.6 181.7,136.8 182.6,133.9 183.5,130.9 184.3,127.9 185.2,124.8 186.1,121.7 187,118.6 187.9,115.4 188.8,112.1 189.6,108.9 190.5,105.5 191.4,102.1 192.3,98.7 193.2,95.2 194.1,91.7 195,88.2 195.8,84.6 196.7,80.9 197.6,77.2 198.5,73.5 199.4,69.7 200.3,65.8 201.1,61.9 202,58 202.9,54 203.8,50 204.7,45.9 205.6,41.8 206.4,37.7 207.3,33.5 208.2,29.2 209.1,24.9" fill="none" stroke="#1f4e79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="24" y1="92" x2="228" y2="92" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="126" y1="262" x2="126" y2="24" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle cx="58" cy="92" r="3.6" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="92" y="84" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">(0 ; 3)</text>
+<circle cx="194" cy="92" r="3.6" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="160" y="84" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">(4 ; 3)</text>
+<circle cx="126" cy="228" r="3.6" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="136" y="244" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">sommet (2 ; −1)</text>
+<text x="129.4" y="41" font-size="13" fill="#2e7d32" text-anchor="start" font-weight="bold">axe x = 2</text>
+<text x="224.6" y="81.8" font-size="12" fill="#c0392b" text-anchor="end" font-weight="bold">y = 3</text>
+</svg>

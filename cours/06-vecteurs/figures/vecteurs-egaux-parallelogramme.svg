@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 244" width="448" height="244" font-family="Arial, Helvetica, sans-serif">
+<title>Les flèches AB et CD ont même direction, même sens et même longueur : les vecteurs AB et CD sont égaux, et ABDC est un parallélogramme (attention à l’ordre des lettres)</title>
+<rect width="448" height="244" fill="white"/>
+<line x1="20" y1="224" x2="20" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="54" y1="224" x2="54" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="88" y1="224" x2="88" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="122" y1="224" x2="122" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="156" y1="224" x2="156" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="190" y1="224" x2="190" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="224" y1="224" x2="224" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="258" y1="224" x2="258" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="292" y1="224" x2="292" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="326" y1="224" x2="326" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="360" y1="224" x2="360" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="394" y1="224" x2="394" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="428" y1="224" x2="428" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="224" x2="428" y2="224" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="190" x2="428" y2="190" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="156" x2="428" y2="156" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="122" x2="428" y2="122" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="88" x2="428" y2="88" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="54" x2="428" y2="54" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="20" x2="428" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<polygon points="54,190 190,156 292,54 156,88" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="54" y1="190" x2="178.4" y2="158.9" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="190,156 179.7,164.1 177,153.7" fill="#c0392b" stroke="#c0392b" stroke-width="1" stroke-linejoin="round"/>
+<line x1="156" y1="88" x2="280.4" y2="56.9" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="292,54 281.7,62.1 279,51.7" fill="#c0392b" stroke="#c0392b" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="54" cy="190" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="40" y="196" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="190" cy="156" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="198" y="172" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="156" cy="88" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="142" y="84" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">C</text>
+<circle cx="292" cy="54" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="300" y="48" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">D</text>
+<text x="42.3" y="40.4" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="bold" font-style="italic">AB</text>
+<line x1="34.6" y1="26.1" x2="48" y2="26.1" stroke="#c0392b" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="50,26.1 45,23.1 45,29.1" fill="#c0392b" stroke="#c0392b" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="55.4" y="40.4" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="bold"> </text>
+<text x="64" y="40.4" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="bold">=</text>
+<text x="72.8" y="40.4" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="bold"> </text>
+<text x="85.8" y="40.4" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="bold" font-style="italic">CD</text>
+<line x1="78.1" y1="26.1" x2="91.5" y2="26.1" stroke="#c0392b" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="93.5,26.1 88.5,23.1 88.5,29.1" fill="#c0392b" stroke="#c0392b" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="234.2" y="190" font-size="14" fill="#1f4e79" text-anchor="start" font-weight="bold">⟺ ABDC parallélogramme</text>
+</svg>

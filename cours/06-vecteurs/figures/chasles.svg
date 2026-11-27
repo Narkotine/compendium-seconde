@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 278" width="448" height="278" font-family="Arial, Helvetica, sans-serif">
+<title>Relation de Chasles : la flèche de A à B suivie de la flèche de B à C donne la flèche de A à C, donc AB + BC = AC</title>
+<rect width="448" height="278" fill="white"/>
+<line x1="20" y1="258" x2="20" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="54" y1="258" x2="54" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="88" y1="258" x2="88" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="122" y1="258" x2="122" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="156" y1="258" x2="156" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="190" y1="258" x2="190" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="224" y1="258" x2="224" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="258" y1="258" x2="258" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="292" y1="258" x2="292" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="326" y1="258" x2="326" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="360" y1="258" x2="360" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="394" y1="258" x2="394" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="428" y1="258" x2="428" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="258" x2="428" y2="258" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="224" x2="428" y2="224" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="190" x2="428" y2="190" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="156" x2="428" y2="156" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="122" x2="428" y2="122" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="88" x2="428" y2="88" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="54" x2="428" y2="54" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="20" y1="20" x2="428" y2="20" stroke="#d5d5d5" stroke-width="1" stroke-linecap="round"/>
+<line x1="54" y1="224" x2="214.6" y2="95.5" stroke="#1f4e79" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="224,88 218,99.7 211.3,91.3" fill="#1f4e79" stroke="#1f4e79" stroke-width="1" stroke-linejoin="round"/>
+<text x="123" y="152" font-size="14" fill="#1f4e79" text-anchor="middle" font-weight="bold" font-style="italic">AB</text>
+<line x1="115.9" y1="138.7" x2="128.1" y2="138.7" stroke="#1f4e79" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="130.1,138.7 125.1,135.7 125.1,141.7" fill="#1f4e79" stroke="#1f4e79" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="224" y1="88" x2="383.7" y2="183.8" stroke="#1f4e79" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="394,190 380.9,188.5 386.5,179.2" fill="#1f4e79" stroke="#1f4e79" stroke-width="1" stroke-linejoin="round"/>
+<text x="327" y="135" font-size="14" fill="#1f4e79" text-anchor="middle" font-weight="bold" font-style="italic">BC</text>
+<line x1="319.9" y1="121.7" x2="332.1" y2="121.7" stroke="#1f4e79" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="334.1,121.7 329.1,118.7 329.1,124.7" fill="#1f4e79" stroke="#1f4e79" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="54" y1="224" x2="382.1" y2="191.2" stroke="#c0392b" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="394,190 382.6,196.6 381.5,185.8" fill="#c0392b" stroke="#c0392b" stroke-width="1" stroke-linejoin="round"/>
+<text x="224" y="229" font-size="14" fill="#c0392b" text-anchor="middle" font-weight="bold" font-style="italic">AC</text>
+<line x1="216.9" y1="215.7" x2="229.1" y2="215.7" stroke="#c0392b" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="231.1,215.7 226.1,212.7 226.1,218.7" fill="#c0392b" stroke="#c0392b" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="54" cy="224" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="40" y="230" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="224" cy="88" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="224" y="78" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="394" cy="190" r="3.8" fill="#222" stroke="#222" stroke-width="1"/>
+<text x="406" y="196" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">C</text>
+<text x="180.5" y="24" font-size="15" fill="#222" text-anchor="middle" font-weight="bold" font-style="italic">AB</text>
+<line x1="172.8" y1="9.8" x2="186.2" y2="9.8" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="188.2,9.8 183.2,6.8 183.2,12.8" fill="#222" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="193.6" y="24" font-size="15" fill="#222" text-anchor="middle" font-weight="bold"> </text>
+<text x="202.2" y="24" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">+</text>
+<text x="210.9" y="24" font-size="15" fill="#222" text-anchor="middle" font-weight="bold"> </text>
+<text x="224" y="24" font-size="15" fill="#222" text-anchor="middle" font-weight="bold" font-style="italic">BC</text>
+<line x1="216.3" y1="9.8" x2="229.7" y2="9.8" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="231.7,9.8 226.7,6.8 226.7,12.8" fill="#222" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="237" y="24" font-size="15" fill="#222" text-anchor="middle" font-weight="bold"> </text>
+<text x="245.7" y="24" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">=</text>
+<text x="254.4" y="24" font-size="15" fill="#222" text-anchor="middle" font-weight="bold"> </text>
+<text x="267.5" y="24" font-size="15" fill="#222" text-anchor="middle" font-weight="bold" font-style="italic">AC</text>
+<line x1="259.8" y1="9.8" x2="273.2" y2="9.8" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="275.2,9.8 270.2,6.8 270.2,12.8" fill="#222" stroke="#222" stroke-width="0.8" stroke-linejoin="round"/>
+<text x="224" y="272" font-size="13" fill="#666" text-anchor="middle" font-weight="normal">On enchaîne les flèches « bout à bout »</text>
+</svg>

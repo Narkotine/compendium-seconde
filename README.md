@@ -36,7 +36,7 @@ Découpage par sujet, numéroté comme au collège. Chaque dossier contient un `
 | Données et hasard | `15-tableaux-croises/` | Croisement de deux variables qualitatives | **v0.1** |
 | Données et hasard | `16-probabilites-conditionnelles/` | Probabilités et probabilités conditionnelles | **v0.1** |
 | Outils transversaux | `17-ensembles-et-logique/` | Vocabulaire ensembliste et logique | **v0.1** |
-| Outils transversaux | `18-algorithmique-python/` | Algorithmique et programmation en Python | plan |
+| Outils transversaux | `18-algorithmique-python/` | Algorithmique et programmation en Python | **v0.1** |
 | Outils transversaux | `19-fiche-automatismes/` | Fiche Automatismes (rubriques officielles, colonne « encore évalué en 1re », 51 questions flash) | **rédigée v0.1** |
 
 Les « Automatismes » ne forment pas un chapitre de cours : ils ont une **fiche** (`19-fiche-automatismes/`, rubriques officielles, colonne « encore évalué en 1re », questions flash étiquetées [2de] / [1re]) et un mode **« Rituels »** dans l’appli, conçu comme entraînement à l’épreuve anticipée de première (`PLAN-APPLI.md`, § 2 bis). Décision du 20/10/2026.

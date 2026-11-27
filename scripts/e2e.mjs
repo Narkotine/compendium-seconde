@@ -40,7 +40,7 @@ try {
   }));
   t(home.title === 'Maths Seconde', 'accueil : titre « Maths Seconde »', home.title);
   t(home.groups.join('|') === 'Nombres et calculs|Géométrie|Fonctions|Statistiques et probabilités|Algorithmique et logique|Automatismes', 'accueil : 6 thèmes', home.groups.join('|'));
-  t(home.cards === 19 && home.prep === 17 && home.prepBadges, 'accueil : 19 cartes dont 17 « en préparation »', `${home.cards}/${home.prep}`);
+  t(home.cards === 19 && home.prep === 0, 'accueil : 19 cartes, toutes rédigées (aucune « en préparation »)', `${home.cards}/${home.prep}`);
 
   // 2. Chapitre 01
   await p.click('a.card[href="#/ch/01-nombres-reels-intervalles"]');
@@ -76,10 +76,22 @@ try {
   await sleep(300);
   t(await p.evaluate(() => document.getElementById('cor-B2')?.open === true), 'lien direct vers un corrigé : ouvert');
 
-  // 3. Chapitre en préparation
-  await p.goto(BASE + '#/ch/13-information-chiffree', { waitUntil: 'networkidle0' });
-  await p.waitForSelector('.prep-banner');
-  t(await p.evaluate(() => document.querySelector('.ch-head h1').textContent === 'Proportions et évolutions' && document.querySelectorAll('.prose li').length > 3), 'chapitre 13 : page « en préparation » avec le plan');
+  // 3. Chapitres 02 à 18 (rédigés v0.1) : 45 exercices, 45 corrigés, figures, 0 erreur KaTeX, pas de bandeau « en préparation »
+  const CH = ['02-arithmetique', '03-puissances-racines', '04-calcul-litteral', '05-inegalites-equations-inequations', '06-vecteurs', '07-vecteurs-coordonnees', '08-droites-du-plan', '09-fonctions-generalites', '10-variations-extremums', '11-fonctions-affines-signes', '12-fonctions-de-reference', '13-information-chiffree', '14-statistiques-descriptives', '15-tableaux-croises', '16-probabilites-conditionnelles', '17-ensembles-et-logique', '18-algorithmique-python'];
+  const rates = [];
+  for (const id of CH) {
+    await p.goto(BASE + '#/ch/' + id, { waitUntil: 'networkidle0' });
+    await p.waitForSelector('.prose .part');
+    const r = await p.evaluate(() => ({
+      prep: !!document.querySelector('.prep-banner'),
+      katex: document.querySelectorAll('.prose .katex').length, err: document.querySelectorAll('.katex-error').length,
+      figs: document.querySelectorAll('.prose figure img').length,
+      exos: document.querySelectorAll('.exo').length, cors: document.querySelectorAll('details.corrige').length,
+    }));
+    if (r.prep || r.katex < 200 || r.err || r.figs < 4 || r.exos !== 45 || r.cors !== 45) rates.push(`${id} ${JSON.stringify(r)}`);
+  }
+  t(rates.length === 0, 'chapitres 02 à 18 : rédigés, 45 exercices et 45 corrigés, figures, 0 erreur KaTeX', rates.join(' ; '));
+  t(await p.evaluate(() => document.querySelector('.ch-head h1').textContent === 'Algorithmique et programmation en Python' && document.querySelectorAll('.prose pre code').length > 20), 'chapitre 18 : titre et programmes Python affichés');
 
   // 4. Fiche Automatismes
   await p.goto(BASE + '#/ch/19-fiche-automatismes', { waitUntil: 'networkidle0' });

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 174" width="620" height="174" font-family="Arial, Helvetica, sans-serif">
+<title>Barres empilées à 100 % de la satisfaction des clients : magasin X (200 clients) 30 % très satisfaits, 45 % satisfaits, 15 % peu satisfaits, 10 % pas satisfaits ; magasin Y (50 clients) 40 %, 40 %, 10 %, 10 %</title>
+<rect width="620" height="174" fill="white"/>
+<text x="102" y="72" font-size="12" fill="#222" text-anchor="end" font-weight="bold">magasin X</text>
+<rect x="110" y="50" width="138" height="34" rx="0" fill="#e3f1e4" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="179" y="72" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">30 %</text>
+<rect x="248" y="50" width="207" height="34" rx="0" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="351.5" y="72" font-size="12" fill="#1f4e79" text-anchor="middle" font-weight="bold">45 %</text>
+<rect x="455" y="50" width="69" height="34" rx="0" fill="#fdebd0" stroke="#b9770e" stroke-width="1.2"/>
+<text x="489.5" y="72" font-size="12" fill="#b9770e" text-anchor="middle" font-weight="bold">15 %</text>
+<rect x="524" y="50" width="46" height="34" rx="0" fill="#f5c6c0" stroke="#c0392b" stroke-width="1.2"/>
+<text x="547" y="72" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="bold">10 %</text>
+<text x="102" y="124" font-size="12" fill="#222" text-anchor="end" font-weight="bold">magasin Y</text>
+<rect x="110" y="102" width="184" height="34" rx="0" fill="#e3f1e4" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="202" y="124" font-size="12" fill="#2e7d32" text-anchor="middle" font-weight="bold">40 %</text>
+<rect x="294" y="102" width="184" height="34" rx="0" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="386" y="124" font-size="12" fill="#1f4e79" text-anchor="middle" font-weight="bold">40 %</text>
+<rect x="478" y="102" width="46" height="34" rx="0" fill="#fdebd0" stroke="#b9770e" stroke-width="1.2"/>
+<text x="501" y="124" font-size="12" fill="#b9770e" text-anchor="middle" font-weight="bold">10 %</text>
+<rect x="524" y="102" width="46" height="34" rx="0" fill="#f5c6c0" stroke="#c0392b" stroke-width="1.2"/>
+<text x="547" y="124" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="bold">10 %</text>
+<text x="110" y="168" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">0 %</text>
+<text x="225" y="168" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">25 %</text>
+<text x="340" y="168" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">50 %</text>
+<text x="455" y="168" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">75 %</text>
+<text x="570" y="168" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">100 %</text>
+<rect x="110" y="18" width="12" height="12" rx="0" fill="#e3f1e4" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="128" y="28" font-size="12" fill="#2e7d32" text-anchor="start" font-weight="bold">très satisfait</text>
+<rect x="220" y="18" width="12" height="12" rx="0" fill="#dbe8f5" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="238" y="28" font-size="12" fill="#1f4e79" text-anchor="start" font-weight="bold">satisfait</text>
+<rect x="330" y="18" width="12" height="12" rx="0" fill="#fdebd0" stroke="#b9770e" stroke-width="1.2"/>
+<text x="348" y="28" font-size="12" fill="#b9770e" text-anchor="start" font-weight="bold">peu satisfait</text>
+<rect x="440" y="18" width="12" height="12" rx="0" fill="#f5c6c0" stroke="#c0392b" stroke-width="1.2"/>
+<text x="458" y="28" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold">pas satisfait</text>
+</svg>

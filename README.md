@@ -35,7 +35,7 @@ Découpage par sujet, numéroté comme au collège. Chaque dossier contient un `
 | Données et hasard | `14-statistiques-descriptives/` | Statistiques à une variable | **v0.1** |
 | Données et hasard | `15-tableaux-croises/` | Croisement de deux variables qualitatives | **v0.1** |
 | Données et hasard | `16-probabilites-conditionnelles/` | Probabilités et probabilités conditionnelles | **v0.1** |
-| Outils transversaux | `17-ensembles-et-logique/` | Vocabulaire ensembliste et logique | plan |
+| Outils transversaux | `17-ensembles-et-logique/` | Vocabulaire ensembliste et logique | **v0.1** |
 | Outils transversaux | `18-algorithmique-python/` | Algorithmique et programmation en Python | plan |
 | Outils transversaux | `19-fiche-automatismes/` | Fiche Automatismes (rubriques officielles, colonne « encore évalué en 1re », 51 questions flash) | **rédigée v0.1** |
 

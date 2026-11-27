@@ -18,7 +18,7 @@ Compendium de maths — seconde générale et technologique (programme BO n° 14
 14. [Statistiques à une variable](14-statistiques-descriptives/cours-et-exercices.md)
 15. [Croisement de deux variables qualitatives](15-tableaux-croises/cours-et-exercices.md)
 16. [Probabilités et probabilités conditionnelles](16-probabilites-conditionnelles/cours-et-exercices.md)
-17. Vocabulaire ensembliste et logique *(à rédiger)*
+17. [Vocabulaire ensembliste et logique](17-ensembles-et-logique/cours-et-exercices.md)
 18. Algorithmique et programmation en Python *(à rédiger)*
 19. [Fiche Automatismes](19-fiche-automatismes/cours-et-exercices.md) *(fiche transversale, rédigée)*
 

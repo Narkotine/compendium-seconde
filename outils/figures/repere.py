@@ -30,3 +30,17 @@ class Rep:
     def seg(s, A, B, c=INK, w=2, dash=None): return line(s.P(*A), s.P(*B), c, w, dash)
     def lab(s, x, y, t, size=13, c=INK, anchor='middle', weight='normal'):
         p = s.P(x, y); return text(p[0], p[1], t, size, c, anchor, weight)
+
+def courbe(r, f, xa, xb, c=BLUE, w=2.4, n=200, dash=None):
+    """Courbe de f sur [xa ; xb], coupée hors de la fenêtre verticale."""
+    out, cur = [], []
+    for i in range(n + 1):
+        x = xa + (xb - xa) * i / n
+        try: y = f(x)
+        except (ZeroDivisionError, ValueError): y = None
+        if y is None or not (r.y0 - 0.01 <= y <= r.y1 + 0.01):
+            if len(cur) > 1: out.append(polyline(cur, c, w))
+            cur = []
+        else: cur.append(r.P(x, y))
+    if len(cur) > 1: out.append(polyline(cur, c, w) if not dash else polyline(cur, c, w).replace('/>', f' stroke-dasharray="{dash}"/>'))
+    return out

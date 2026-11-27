@@ -31,7 +31,7 @@ Découpage par sujet, numéroté comme au collège. Chaque dossier contient un `
 | Fonctions | `10-variations-extremums/` | Variations et extremums | **v0.1** |
 | Fonctions | `11-fonctions-affines-signes/` | Fonctions affines et tableaux de signes | **v0.1** |
 | Fonctions | `12-fonctions-de-reference/` | Fonctions de référence | **v0.1** |
-| Données et hasard | `13-information-chiffree/` | Proportions et évolutions | plan |
+| Données et hasard | `13-information-chiffree/` | Proportions et évolutions | **v0.1** |
 | Données et hasard | `14-statistiques-descriptives/` | Statistiques à une variable | plan |
 | Données et hasard | `15-tableaux-croises/` | Croisement de deux variables qualitatives | plan |
 | Données et hasard | `16-probabilites-conditionnelles/` | Probabilités et probabilités conditionnelles | plan |

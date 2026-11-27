@@ -14,7 +14,7 @@ Compendium de maths — seconde générale et technologique (programme BO n° 14
 10. [Variations et extremums](10-variations-extremums/cours-et-exercices.md)
 11. [Fonctions affines et tableaux de signes](11-fonctions-affines-signes/cours-et-exercices.md)
 12. [Fonctions de référence](12-fonctions-de-reference/cours-et-exercices.md)
-13. Proportions et évolutions *(à rédiger)*
+13. [Proportions et évolutions](13-information-chiffree/cours-et-exercices.md)
 14. Statistiques à une variable *(à rédiger)*
 15. Croisement de deux variables qualitatives *(à rédiger)*
 16. Probabilités et probabilités conditionnelles *(à rédiger)*

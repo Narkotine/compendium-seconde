@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" width="460" height="330" font-family="Arial, Helvetica, sans-serif">
+<title>Nuage de cinq points (heures de révision, note) : (1 ; 8), (2 ; 9), (3 ; 11), (4 ; 12), (5 ; 15) ; le point moyen G(3 ; 11) est marqué d’un carré ; la droite y = 1,7x + 5,9 passe par G et suit le nuage</title>
+<rect width="460" height="330" fill="white"/>
+<line x1="50" y1="290" x2="410" y2="290" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="294" font-size="11" fill="#666" text-anchor="end" font-weight="normal">0</text>
+<line x1="50" y1="262" x2="410" y2="262" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="266" font-size="11" fill="#666" text-anchor="end" font-weight="normal">2</text>
+<line x1="50" y1="234" x2="410" y2="234" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="238" font-size="11" fill="#666" text-anchor="end" font-weight="normal">4</text>
+<line x1="50" y1="206" x2="410" y2="206" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="210" font-size="11" fill="#666" text-anchor="end" font-weight="normal">6</text>
+<line x1="50" y1="178" x2="410" y2="178" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="182" font-size="11" fill="#666" text-anchor="end" font-weight="normal">8</text>
+<line x1="50" y1="150" x2="410" y2="150" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="154" font-size="11" fill="#666" text-anchor="end" font-weight="normal">10</text>
+<line x1="50" y1="122" x2="410" y2="122" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="126" font-size="11" fill="#666" text-anchor="end" font-weight="normal">12</text>
+<line x1="50" y1="94" x2="410" y2="94" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="98" font-size="11" fill="#666" text-anchor="end" font-weight="normal">14</text>
+<line x1="50" y1="66" x2="410" y2="66" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="70" font-size="11" fill="#666" text-anchor="end" font-weight="normal">16</text>
+<line x1="50" y1="38" x2="410" y2="38" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="42" font-size="11" fill="#666" text-anchor="end" font-weight="normal">18</text>
+<line x1="50" y1="10" x2="410" y2="10" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="44" y="14" font-size="11" fill="#666" text-anchor="end" font-weight="normal">20</text>
+<line x1="50" y1="290" x2="50" y2="10" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="50" y="306" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">0</text>
+<line x1="110" y1="290" x2="110" y2="10" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="110" y="306" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">1</text>
+<line x1="170" y1="290" x2="170" y2="10" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="170" y="306" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">2</text>
+<line x1="230" y1="290" x2="230" y2="10" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="230" y="306" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">3</text>
+<line x1="290" y1="290" x2="290" y2="10" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="290" y="306" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">4</text>
+<line x1="350" y1="290" x2="350" y2="10" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="350" y="306" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">5</text>
+<line x1="410" y1="290" x2="410" y2="10" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="410" y="306" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">6</text>
+<line x1="50" y1="290" x2="410" y2="290" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="50" y1="290" x2="50" y2="10" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="50" y1="207.4" x2="410" y2="64.6" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="110" cy="178" r="5" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<circle cx="170" cy="164" r="5" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<circle cx="230" cy="136" r="5" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<circle cx="290" cy="122" r="5" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<circle cx="350" cy="80" r="5" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<polygon points="223,129 237,129 237,143 223,143" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="218" y="124" font-size="13" fill="#2e7d32" text-anchor="end" font-weight="bold">G(3 ; 11)</text>
+<text x="302" y="59" font-size="13" fill="#c0392b" text-anchor="end" font-weight="bold">y = 1,7x + 5,9</text>
+<text x="410" y="324" font-size="12" fill="#222" text-anchor="end" font-weight="bold">heures de révision x</text>
+<text x="20" y="16" font-size="12" fill="#222" text-anchor="start" font-weight="bold">note y</text>
+</svg>

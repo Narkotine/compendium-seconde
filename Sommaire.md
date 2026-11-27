@@ -15,7 +15,7 @@ Compendium de maths — seconde générale et technologique (programme BO n° 14
 11. [Fonctions affines et tableaux de signes](11-fonctions-affines-signes/cours-et-exercices.md)
 12. [Fonctions de référence](12-fonctions-de-reference/cours-et-exercices.md)
 13. [Proportions et évolutions](13-information-chiffree/cours-et-exercices.md)
-14. Statistiques à une variable *(à rédiger)*
+14. [Statistiques à une variable](14-statistiques-descriptives/cours-et-exercices.md)
 15. Croisement de deux variables qualitatives *(à rédiger)*
 16. Probabilités et probabilités conditionnelles *(à rédiger)*
 17. Vocabulaire ensembliste et logique *(à rédiger)*

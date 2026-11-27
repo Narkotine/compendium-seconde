@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Arial, Helvetica, sans-serif">
+<title>Polygone des fréquences cumulées croissantes des durées de trajet : il relie les points (0 ; 0 %), (10 ; 16 %), (20 ; 40 %), (30 ; 70 %), (40 ; 90 %), (50 ; 100 %) ; la fréquence 50 % est atteinte vers 23,3 minutes, estimation de la médiane</title>
+<rect width="560" height="300" fill="white"/>
+<line x1="60" y1="260" x2="510" y2="260" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="264" font-size="11" fill="#666" text-anchor="end" font-weight="normal">0 %</text>
+<line x1="60" y1="238" x2="510" y2="238" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="242" font-size="11" fill="#666" text-anchor="end" font-weight="normal">10 %</text>
+<line x1="60" y1="216" x2="510" y2="216" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="220" font-size="11" fill="#666" text-anchor="end" font-weight="normal">20 %</text>
+<line x1="60" y1="194" x2="510" y2="194" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="198" font-size="11" fill="#666" text-anchor="end" font-weight="normal">30 %</text>
+<line x1="60" y1="172" x2="510" y2="172" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="176" font-size="11" fill="#666" text-anchor="end" font-weight="normal">40 %</text>
+<line x1="60" y1="150" x2="510" y2="150" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="154" font-size="11" fill="#666" text-anchor="end" font-weight="normal">50 %</text>
+<line x1="60" y1="128" x2="510" y2="128" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="132" font-size="11" fill="#666" text-anchor="end" font-weight="normal">60 %</text>
+<line x1="60" y1="106" x2="510" y2="106" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="110" font-size="11" fill="#666" text-anchor="end" font-weight="normal">70 %</text>
+<line x1="60" y1="84" x2="510" y2="84" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="88" font-size="11" fill="#666" text-anchor="end" font-weight="normal">80 %</text>
+<line x1="60" y1="62" x2="510" y2="62" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="66" font-size="11" fill="#666" text-anchor="end" font-weight="normal">90 %</text>
+<line x1="60" y1="40" x2="510" y2="40" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<text x="54" y="44" font-size="11" fill="#666" text-anchor="end" font-weight="normal">100 %</text>
+<line x1="60" y1="260" x2="60" y2="40" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="150" y1="260" x2="150" y2="40" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="240" y1="260" x2="240" y2="40" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="330" y1="260" x2="330" y2="40" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="420" y1="260" x2="420" y2="40" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="510" y1="260" x2="510" y2="40" stroke="#dcdcdc" stroke-width="1" stroke-linecap="round"/>
+<line x1="60" y1="260" x2="510" y2="260" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="60" y1="256" x2="60" y2="264" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="60" y="278" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">0</text>
+<line x1="150" y1="256" x2="150" y2="264" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="150" y="278" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">10</text>
+<line x1="240" y1="256" x2="240" y2="264" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="240" y="278" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">20</text>
+<line x1="330" y1="256" x2="330" y2="264" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="330" y="278" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">30</text>
+<line x1="420" y1="256" x2="420" y2="264" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="420" y="278" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">40</text>
+<line x1="510" y1="256" x2="510" y2="264" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>
+<text x="510" y="278" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">50</text>
+<line x1="60" y1="260" x2="60" y2="31.2" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
+<polyline points="60,260 150,224.8 240,172 330,106 420,62 510,40" fill="none" stroke="#1f4e79" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="60" cy="260" r="4" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<text x="68" y="274" font-size="11" fill="#1f4e79" text-anchor="start" font-weight="bold">0 %</text>
+<circle cx="150" cy="224.8" r="4" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<text x="158" y="238.8" font-size="11" fill="#1f4e79" text-anchor="start" font-weight="bold">16 %</text>
+<circle cx="240" cy="172" r="4" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<text x="248" y="186" font-size="11" fill="#1f4e79" text-anchor="start" font-weight="bold">40 %</text>
+<circle cx="330" cy="106" r="4" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<text x="338" y="120" font-size="11" fill="#1f4e79" text-anchor="start" font-weight="bold">70 %</text>
+<circle cx="420" cy="62" r="4" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<text x="428" y="76" font-size="11" fill="#1f4e79" text-anchor="start" font-weight="bold">90 %</text>
+<circle cx="510" cy="40" r="4" fill="#1f4e79" stroke="#1f4e79" stroke-width="1"/>
+<text x="518" y="54" font-size="11" fill="#1f4e79" text-anchor="start" font-weight="bold">100 %</text>
+<line x1="60" y1="150" x2="270" y2="150" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="270" y1="150" x2="270" y2="260" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="276" y="252" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold">Me ≈ 23,3</text>
+<text x="510" y="294" font-size="12" fill="#222" text-anchor="end" font-weight="bold">durée du trajet (min)</text>
+</svg>

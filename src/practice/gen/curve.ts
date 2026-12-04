@@ -65,3 +65,29 @@ export function curveFig(c: Curve, title: string, o: { label?: string; level?: n
   f.point(c.xs[c.xs.length - 1], c.ys[c.ys.length - 1], undefined, 'ne', 'fg-pt');
   return f;
 }
+
+/**
+ * Tableau de variations en TeX (array) : ligne des x, puis trois sous-lignes pour f
+ * (valeurs hautes, flèches, valeurs basses). `xs`/`ys` : bornes et points de changement de sens.
+ */
+export function varTable(xs: (number | string)[], ys: (number | string)[], name = 'f'): string {
+  const n = xs.length;
+  const up = (i: number) => Number(ys[i + 1]) > Number(ys[i]);
+  const high = (i: number) => (i === 0 ? !up(0) : i === n - 1 ? up(n - 2) : up(i - 1));
+  const cols = 2 * n - 1;
+  const rowX: string[] = [], top: string[] = [], mid: string[] = [], bot: string[] = [];
+  for (let j = 0; j < cols; j++) {
+    if (j % 2 === 0) {
+      const i = j / 2;
+      rowX.push(String(xs[i]));
+      top.push(high(i) ? String(ys[i]) : '');
+      bot.push(high(i) ? '' : String(ys[i]));
+      mid.push('');
+    } else {
+      const i = (j - 1) / 2;
+      rowX.push(''); top.push(''); bot.push('');
+      mid.push(up(i) ? '\\nearrow' : '\\searrow');
+    }
+  }
+  return `\\begin{array}{|c|${'c'.repeat(cols)}|}\\hline x & ${rowX.join(' & ')} \\\\ \\hline & ${top.join(' & ')} \\\\ ${name} & ${mid.join(' & ')} \\\\ & ${bot.join(' & ')} \\\\ \\hline\\end{array}`;
+}

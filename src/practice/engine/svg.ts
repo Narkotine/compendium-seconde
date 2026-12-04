@@ -171,3 +171,35 @@ ${edge(root, A, o.pA, true)}${edge(root, Ab, o.pAbar, false)}
 ${edge(A, leaves[0], o.pBA, true)}${edge(A, leaves[1], o.pBbarA, false)}${edge(Ab, leaves[2], o.pBAbar, true)}${edge(Ab, leaves[3], o.pBbarAbar, false)}
 ${node(A, o.a)}${node(Ab, o.abar)}${node(leaves[0], o.b)}${node(leaves[1], o.bbar)}${node(leaves[2], o.b)}${node(leaves[3], o.bbar)}</svg>`;
 }
+
+/**
+ * Tableau de variations dessiné en SVG (s’adapte à la largeur de l’écran) : ligne des x,
+ * puis valeurs hautes / basses reliées par des flèches.
+ */
+export function varSvg(xs: (number | string)[], ys: number[], name = 'f', title = 'Tableau de variations'): string {
+  const n = xs.length, colW = 64, left = 40, W = left + colW * (n - 1) + 36, H = 118, top = 30;
+  const X = (i: number) => left + 22 + colW * i;
+  const yHi = top + 20, yLo = H - 10;
+  const up = (i: number) => ys[i + 1] > ys[i];
+  const high = (i: number) => (i === 0 ? !up(0) : i === n - 1 ? up(n - 2) : up(i - 1));
+  const num = (v: number | string) => String(v).replace(/^-/, '−');
+  const p: string[] = [];
+  p.push(`<rect class="fg-tab" x="1" y="1" width="${W - 2}" height="${H - 2}" rx="4"/>`);
+  p.push(`<path class="fg-tab" d="M1 ${top}H${W - 1}M${left} 1V${H - 1}"/>`);
+  p.push(`<text class="fg-th" x="${left / 2}" y="${top - 10}" text-anchor="middle">x</text>`);
+  p.push(`<text class="fg-th" x="${left / 2}" y="${(top + H) / 2 + 5}" text-anchor="middle">${escT(name)}</text>`);
+  for (let i = 0; i < n; i++) {
+    p.push(`<text class="fg-tv" x="${X(i)}" y="${top - 10}" text-anchor="middle">${escT(num(xs[i]))}</text>`);
+    p.push(`<text class="fg-tv" x="${X(i)}" y="${high(i) ? yHi : yLo}" text-anchor="middle">${escT(num(ys[i]))}</text>`);
+  }
+  const cls = 'fg-tarrow';
+  const arrows: string[] = [];
+  for (let i = 0; i + 1 < n; i++) {
+    const x1 = X(i) + 14, x2 = X(i + 1) - 14;
+    const y1 = high(i) ? yHi + 6 : yLo - 16, y2 = high(i + 1) ? yHi + 6 : yLo - 16;
+    const a = Math.atan2(y2 - y1, x2 - x1), L = 8, Wd = 4;
+    const bx = x2 - L * Math.cos(a), by = y2 - L * Math.sin(a);
+    arrows.push(`<path class="${cls}" d="M${f2(x1)} ${f2(y1)}L${f2(bx)} ${f2(by)}"/><path class="${cls}-h" d="M${f2(x2)} ${f2(y2)}L${f2(bx + Wd * Math.sin(a))} ${f2(by - Wd * Math.cos(a))}L${f2(bx - Wd * Math.sin(a))} ${f2(by + Wd * Math.cos(a))}Z"/>`);
+  }
+  return `<svg class="ex-svg ex-svg--tab" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escT(title)}" xmlns="http://www.w3.org/2000/svg">${p.join('')}${arrows.join('')}</svg>`;
+}

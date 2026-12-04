@@ -341,3 +341,11 @@ mark { background: color-mix(in srgb, var(--retenir) 30%, transparent); color: i
 .cell { font: 700 1.1rem/1 var(--font); min-width: 2.6rem; height: 2.4rem; border-radius: 8px; border: 2px solid var(--accent); background: var(--bg); color: var(--accent-ink); cursor: pointer; }
 .cell[data-v="-1"] { border-style: dashed; color: var(--muted); }
 .cell:disabled { cursor: default; }
+/* Tableaux des exercices (variations, signes, effectifs) : colonnes plus serrées pour tenir sur mobile. */
+.ex-display .katex .arraycolsep { width: .32em !important; }
+@media (max-width: 480px) { .ex-display .katex { font-size: 1.05em; } }
+.ex-svg .fg-tab { fill: none; stroke: var(--text); stroke-width: 1.2; }
+.ex-svg .fg-th { fill: var(--text); font: italic 16px "KaTeX_Math", "Times New Roman", serif; }
+.ex-svg .fg-tv { fill: var(--text); font: 15px "KaTeX_Main", "Times New Roman", serif; }
+.ex-svg .fg-tarrow { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+.ex-svg .fg-tarrow-h { fill: var(--accent); }

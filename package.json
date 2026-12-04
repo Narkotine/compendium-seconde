@@ -13,11 +13,11 @@
     "check": "node scripts/check-dist.mjs",
     "preview": "vite preview --port 4175 --strictPort",
     "test": "npm run test:unit && node scripts/check-dist.mjs && npm run test:e2e",
-    "test:e2e": "node scripts/e2e.mjs && tsx scripts/e2e-practice.mts",
+    "test:e2e": "node scripts/e2e.mjs && tsx scripts/e2e-practice.mts && tsx scripts/e2e-chapters.mts",
     "captures": "node scripts/captures.mjs",
     "sync-cours": "bash scripts/sync-cours.sh",
     "publish:gh": "bash scripts/publish-gh.sh",
-    "test:unit": "tsx tests/series.test.ts && tsx tests/generators.test.ts 2000",
+    "test:unit": "tsx tests/series.test.ts && tsx tests/generators.test.ts 2000 && tsx tests/practice-all.test.ts 2000",
     "captures:series": "tsx scripts/captures-series.mts"
   },
   "devDependencies": {

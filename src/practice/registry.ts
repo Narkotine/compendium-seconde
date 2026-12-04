@@ -12,8 +12,9 @@ import { ch10 } from './ch10';
 import { ch11 } from './ch11';
 import { ch12 } from './ch12';
 import { ch13 } from './ch13';
+import { ch14 } from './ch14';
 
-export const practiceChapters: ChapterPractice[] = [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13];
+export const practiceChapters: ChapterPractice[] = [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14];
 
 export function practiceFor(slug: string): ChapterPractice | undefined {
   return practiceChapters.find((c) => c.slug === slug);

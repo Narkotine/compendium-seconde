@@ -48,7 +48,7 @@ const proportion: Generator = {
           answer: { kind: 'num', label: 'Proportion :', unit: '%', expect: p, attempts: 2 },
           mistakes: ms,
           hint: 'Proportion $= \\dfrac{\\text{effectif de la partie}}{\\text{effectif du tout}}$, puis on multiplie par $100$ pour l’écrire en pourcentage.',
-          solution: [`$p = \\dfrac{${nA}}{${nE}} = ${T(divQ(q(nA), q(nE)))}$.`, `Soit $${pct(p)}$.`],
+          solution: [`$p = \\dfrac{${nA}}{${nE}} = ${String(Math.round(nA * 10000 / nE) / 10000).replace('.', '{,}')}$.`, `On multiplie par $100$ : $${pct(p)}$.`],
           expected: `$${pct(p)}$`,
           key: `pr:${nA}:${nE}`,
           data: { kind: 'gen', form: 'simple', nA, nE },

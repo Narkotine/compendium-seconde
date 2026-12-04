@@ -15,6 +15,7 @@ import {
 } from '../engine/series';
 import { practiceFor, typeIds } from '../registry';
 import type { Answer } from '../engine/types';
+import { parseExpr } from '../engine/poly';
 
 export const starStr = (n: number) =>
   `<span class="stars" data-role="series-stars" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>`;
@@ -120,14 +121,23 @@ export function renderSeries(app: HTMLElement, slug: string, query: URLSearchPar
   }
 
   function readInput(): StudentValue | null {
-    if (current.answer.kind === 'choice') {
+    const a = current.answer;
+    if (a.kind === 'choice') {
       const sel = $('button.choice[aria-pressed="true"]');
       if (!sel) return null;
       return { kind: 'choice', index: Number(sel.getAttribute('data-i')) };
     }
-    if (current.answer.kind === 'num') {
-      const raw = $<HTMLInputElement>('#ans-num')?.value ?? '';
-      return { kind: 'num', raw };
+    if (a.kind === 'num') return { kind: 'num', raw: $<HTMLInputElement>('#ans-num')?.value ?? '' };
+    if (a.kind === 'nums') return { kind: 'nums', raw: [...app.querySelectorAll<HTMLInputElement>('input.ans-field')].map((i) => i.value) };
+    if (a.kind === 'set') {
+      if ($('[data-role="set-empty"]')?.getAttribute('aria-pressed') === 'true') return { kind: 'set', raw: '∅' };
+      return { kind: 'set', raw: $<HTMLInputElement>('#ans-set')?.value ?? '' };
+    }
+    if (a.kind === 'expr') return { kind: 'expr', raw: $<HTMLInputElement>('#ans-expr')?.value ?? '' };
+    if (a.kind === 'order') return { kind: 'order', order: [...app.querySelectorAll<HTMLElement>('[data-role="order-card"]')].map((el) => Number(el.dataset.i)) };
+    if (a.kind === 'grid') {
+      const cells = a.rows.map((_, r) => a.cols.map((__, c) => Number($(`[data-role="cell"][data-r="${r}"][data-c="${c}"]`)?.getAttribute('data-v') ?? -1)));
+      return { kind: 'grid', cells };
     }
     return { kind: 'interval', raw: readInterval() };
   }
@@ -150,7 +160,10 @@ export function renderSeries(app: HTMLElement, slug: string, query: URLSearchPar
   function submit() {
     if (state.status !== 'running') return;
     const value = readInput();
-    if (!value || (value.kind === 'choice' && Number.isNaN((value as { index: number }).index)) || (value.kind === 'num' && !value.raw.trim()) || (value.kind === 'interval' && !value.raw.trim())) {
+    const blank = !value || (value.kind === 'choice' && Number.isNaN(value.index))
+      || ((value.kind === 'num' || value.kind === 'interval' || value.kind === 'expr') && !value.raw.trim())
+      || (value.kind === 'set' && !value.raw.trim() && $('[data-role="set-empty"]')?.getAttribute('aria-pressed') !== 'true');
+    if (blank) {
       feedback = { kind: 'unreadable', msg: current.answer.kind === 'choice' ? 'Choisis une proposition.' : 'Entre une réponse avant de valider.' };
       paint();
       return;
@@ -236,6 +249,8 @@ export function renderSeries(app: HTMLElement, slug: string, query: URLSearchPar
         <h1 class="ex-title">${rich(current.title)}</h1>
         <div class="ex-stmt">${rich(current.statement)}</div>
         ${current.display ? `<div class="ex-display">${tex(current.display, true)}</div>` : ''}
+        ${current.figure ? `<figure class="ex-fig">${current.figure}</figure>` : ''}
+        ${current.code ? `<pre class="ex-code"><code>${esc(current.code)}</code></pre>` : ''}
         ${current.form ? `<p class="ex-form muted">${rich(current.form)}</p>` : ''}
         <div class="ex-input" ${waiting ? 'data-locked="1"' : ''}>${renderInput(current.answer, waiting)}</div>
         <div class="ex-feedback" aria-live="polite">${feedbackHtml()}</div>
@@ -313,11 +328,85 @@ export function renderSeries(app: HTMLElement, slug: string, query: URLSearchPar
     $('[data-role="quit-series"]')?.addEventListener('click', finishAbandoned);
     bindChoices();
     bindInterval();
-    const num = $<HTMLInputElement>('#ans-num');
-    if (num) {
-      num.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
-      if (!feedback) num.focus();
+    bindOrder();
+    bindGrid();
+    const texts = [...app.querySelectorAll<HTMLInputElement>('#ans-num, input.ans-field, #ans-set, #ans-expr')];
+    texts.forEach((el, i) => el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (i + 1 < texts.length && !texts[i + 1].value) texts[i + 1].focus();
+      else submit();
+    }));
+    if (texts[0] && !feedback && matchMedia('(pointer: fine)').matches) texts[0].focus();
+    const setEmpty = $<HTMLButtonElement>('[data-role="set-empty"]');
+    setEmpty?.addEventListener('click', () => {
+      const on = setEmpty.getAttribute('aria-pressed') !== 'true';
+      setEmpty.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const inp = $<HTMLInputElement>('#ans-set');
+      if (inp) { inp.disabled = on; if (on) inp.value = ''; }
+    });
+    const expr = $<HTMLInputElement>('#ans-expr');
+    if (expr) {
+      const prev = $('[data-role="expr-preview"]');
+      const upd = () => { if (prev) prev.innerHTML = exprPreview(expr.value); };
+      expr.addEventListener('input', upd);
+      upd();
     }
+  }
+
+  function bindGrid() {
+    if (current.answer.kind !== 'grid') return;
+    const choices = current.answer.choices;
+    app.querySelectorAll<HTMLButtonElement>('[data-role="cell"]').forEach((b) => b.addEventListener('click', () => {
+      if (b.closest('.ex-input')?.getAttribute('data-locked')) return;
+      const v = (Number(b.dataset.v) + 1) % choices.length;
+      b.dataset.v = String(v);
+      b.textContent = choices[v];
+      b.setAttribute('aria-label', `${b.dataset.name} : ${choices[v]}`);
+    }));
+  }
+
+  function bindOrder() {
+    const list = $<HTMLElement>('[data-role="order-list"]');
+    if (!list || list.closest('.ex-input')?.getAttribute('data-locked')) return;
+    const cards = () => [...list.querySelectorAll<HTMLElement>('[data-role="order-card"]')];
+    const refresh = () => cards().forEach((c, i, all) => {
+      c.querySelector<HTMLButtonElement>('[data-move="-1"]')!.disabled = i === 0;
+      c.querySelector<HTMLButtonElement>('[data-move="1"]')!.disabled = i === all.length - 1;
+    });
+    list.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-move]');
+      if (!btn) return;
+      const card = btn.closest<HTMLElement>('[data-role="order-card"]')!;
+      const d = Number(btn.dataset.move);
+      if (d < 0 && card.previousElementSibling) list.insertBefore(card, card.previousElementSibling);
+      if (d > 0 && card.nextElementSibling) list.insertBefore(card.nextElementSibling, card);
+      refresh();
+      card.querySelector<HTMLButtonElement>(`[data-move="${d}"]`)?.focus();
+    });
+    // Glisser-déposer au doigt ou à la souris (pointer events)
+    let drag: HTMLElement | null = null;
+    list.addEventListener('pointerdown', (e) => {
+      const handle = (e.target as HTMLElement).closest('[data-role="order-handle"]');
+      if (!handle) return;
+      drag = handle.closest<HTMLElement>('[data-role="order-card"]');
+      if (!drag) return;
+      e.preventDefault();
+      drag.classList.add('dragging');
+      (handle as HTMLElement).setPointerCapture(e.pointerId);
+    });
+    list.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const over = cards().find((c) => c !== drag && (() => { const r = c.getBoundingClientRect(); return e.clientY > r.top && e.clientY < r.bottom; })());
+      if (!over) return;
+      const r = over.getBoundingClientRect();
+      if (e.clientY < r.top + r.height / 2) list.insertBefore(drag, over);
+      else list.insertBefore(drag, over.nextElementSibling);
+    });
+    const end = () => { if (drag) { drag.classList.remove('dragging'); drag = null; refresh(); } };
+    list.addEventListener('pointerup', end);
+    list.addEventListener('pointercancel', end);
+    refresh();
   }
 
   function bindChoices() {
@@ -366,7 +455,54 @@ export function renderSeries(app: HTMLElement, slug: string, query: URLSearchPar
   paint();
 }
 
+function exprPreview(raw: string): string {
+  if (!raw.trim()) return '';
+  try {
+    parseExpr(raw);
+    const t = raw.replace(/\*/g, ' \\times ').replace(/²/g, '^2').replace(/\^(\d+)/g, '^{$1}');
+    return `<span class="muted">Lu : </span>${tex(t, false)}`;
+  } catch (e) {
+    return `<span class="muted">${esc(e instanceof Error ? e.message : '')}</span>`;
+  }
+}
+
 function renderInput(answer: Answer, locked: boolean) {
+  const dis = locked ? ' disabled' : '';
+  if (answer.kind === 'nums') {
+    const field = (i: number) => {
+      const f = answer.fields[i];
+      return `<label class="nf">${f.label ? `<span class="nf-l">${rich(f.label)}</span>` : ''}<input class="ans-field" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="${esc(f.label.replace(/\$/g, '') || 'case ' + (i + 1))}"${dis}>${f.unit ? ` <span class="unit">${esc(f.unit)}</span>` : ''}</label>`;
+    };
+    const idx = answer.fields.map((_, i) => i);
+    const body = answer.layout === 'coords'
+      ? `<span class="paren">(</span>${idx.map(field).join('<span class="semi">;</span>')}<span class="paren">)</span>`
+      : idx.map(field).join('');
+    return `<div class="nums-in${answer.layout === 'coords' ? ' nums-in--coords' : ''}">${answer.before ? `<span class="nf-l">${rich(answer.before)}</span>` : ''}${body}${answer.after ? `<span class="nf-l">${rich(answer.after)}</span>` : ''}</div>
+    <p class="muted ex-help">Entier, décimal (virgule) ou fraction, par exemple 3/2 ou -1,5.</p>`;
+  }
+  if (answer.kind === 'set') {
+    return `<div class="set-in"><label class="num-in">${rich(answer.label)} <span class="brace">{</span><input id="ans-set" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Solutions séparées par des points-virgules"${dis}><span class="brace">}</span></label>
+      <button type="button" class="btn btn--small btn--ghost" data-role="set-empty" aria-pressed="false"${dis}>Aucune solution ∅</button></div>
+    <p class="muted ex-help">Sépare les solutions par un point-virgule, par exemple 2 ; -3/2.</p>`;
+  }
+  if (answer.kind === 'expr') {
+    return `<label class="num-in expr-in">${rich(answer.label)} <input id="ans-expr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Expression"${dis}></label>
+    <p class="expr-preview" data-role="expr-preview" aria-live="polite"></p>
+    <p class="muted ex-help">Écris par exemple 3x^2 - 2x + 1 ou 2(x + 3)(x - 1). Le signe × peut s’omettre ; ^2 pour un carré.</p>`;
+  }
+  if (answer.kind === 'order') {
+    return `<div class="order-in"><p class="order-end muted">${esc(answer.first)}</p>
+      <ol class="order-list" data-role="order-list">${answer.items.map((it, i) => `<li class="order-card" data-role="order-card" data-i="${i}">
+        <span class="order-handle" data-role="order-handle" aria-hidden="true">⋮⋮</span><span class="order-txt">${rich(it)}</span>
+        <span class="order-btns"><button type="button" class="mv" data-move="-1" aria-label="Monter"${dis}>↑</button><button type="button" class="mv" data-move="1" aria-label="Descendre"${dis}>↓</button></span></li>`).join('')}</ol>
+      <p class="order-end muted">${esc(answer.last)}</p></div>
+    <p class="muted ex-help">Fais glisser les cartes par la poignée ⋮⋮, ou utilise les flèches.</p>`;
+  }
+  if (answer.kind === 'grid') {
+    return `<div class="grid-wrap"><table class="grid-in"><thead><tr><th>${answer.corner ? rich(answer.corner) : ''}</th>${answer.cols.map((c) => `<th>${rich(c)}</th>`).join('')}</tr></thead>
+      <tbody>${answer.rows.map((r, ri) => `<tr><th scope="row">${rich(r)}</th>${answer.cols.map((_, ci) => `<td><button type="button" class="cell" data-role="cell" data-r="${ri}" data-c="${ci}" data-v="-1" data-name="${esc(r.replace(/\$/g, ''))}, colonne ${ci + 1}" aria-label="${esc(r.replace(/\$/g, ''))}, colonne ${ci + 1} : à remplir"${dis}>?</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="muted ex-help">Un clic sur une case fait défiler : ${answer.choices.map(esc).join(' / ')}.</p>`;
+  }
   if (answer.kind === 'choice') {
     return `<div class="choices" role="group" aria-label="Propositions">${answer.options.map((o, i) =>
       `<button type="button" class="choice" data-i="${i}" aria-pressed="false"${locked ? ' disabled' : ''}>${rich(o)}</button>`).join('')}</div>`;

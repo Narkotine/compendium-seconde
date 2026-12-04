@@ -1,0 +1,9 @@
+/**
+ * Vérifications indépendantes : à partir des données brutes (ex.data), on recalcule
+ * la réponse attendue sans passer par le générateur. Une entrée par type.
+ */
+import type { Exercise } from '../src/practice/engine/types';
+import { ch02 } from './verify/ch02';
+
+export type Verifier = (ex: Exercise) => string | null;
+export const verifiers: Record<string, Verifier> = { ...ch02 };

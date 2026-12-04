@@ -46,10 +46,12 @@ async function fill(p: Page, a: Answer, v: { kind: string; [k: string]: any }) {
     case 'choice': await p.click(`button.choice[data-i="${v.index}"]`); break;
     case 'num': await fillText(p, '#ans-num', v.raw); break;
     case 'nums': for (let i = 0; i < v.raw.length; i++) await fillText(p, `input.ans-field[data-i="${i}"]`, v.raw[i]); break;
-    case 'set':
-      if (v.raw === '∅') await p.click('[data-role="set-empty"]');
-      else await fillText(p, '#ans-set', v.raw);
+    case 'set': {
+      const pressed = await p.$eval('[data-role="set-empty"]', (e) => e.getAttribute('aria-pressed') === 'true');
+      if (v.raw === '∅') { if (!pressed) await p.click('[data-role="set-empty"]'); }
+      else { if (pressed) await p.click('[data-role="set-empty"]'); await fillText(p, '#ans-set', v.raw); }
       break;
+    }
     case 'expr': await fillText(p, '#ans-expr', v.raw); break;
     case 'order': {
       // range avec les flèches : pour chaque position, remonter la bonne carte

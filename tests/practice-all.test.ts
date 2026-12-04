@@ -100,6 +100,7 @@ for (const ch of practiceChapters) {
         if (a.kind === 'nums' && a.fields.some((f) => big(f.expect))) note(`${tag} nombre démesuré`);
         if (a.kind === 'set' && a.expect.some((v, k) => a.expect.findIndex((w) => eq(v, w)) !== k)) note(`${tag} solution en double`);
         if (a.kind === 'order' && (a.order.join() === a.order.map((_, k) => k).join() || [...a.order].sort().join() !== a.order.map((_, k) => k).sort().join())) note(`${tag} rangement trivial ou invalide`);
+        if (a.kind === 'interval' && a.expect.kind === 'ivals' && a.expect.parts.length > 2) note(`${tag} plus de deux intervalles (le widget n’en saisit que deux)`);
         if (a.kind === 'grid' && (a.expect.length !== a.rows.length || a.expect.some((r) => r.length !== a.cols.length || r.some((c) => c < 0 || c >= a.choices.length)))) note(`${tag} grille invalide`);
         // erreurs typiques : reconnues, distinctes de la réponse, message affiché
         for (const m of ex.mistakes ?? []) {

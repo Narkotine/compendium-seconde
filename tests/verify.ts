@@ -10,6 +10,7 @@ import { ch05 } from './verify/ch05';
 import { ch06 } from './verify/ch06';
 import { ch07 } from './verify/ch07';
 import { ch08 } from './verify/ch08';
+import { ch09 } from './verify/ch09';
 
 export type Verifier = (ex: Exercise) => string | null;
-export const verifiers: Record<string, Verifier> = { ...ch02, ...ch03, ...ch04, ...ch05, ...ch06, ...ch07, ...ch08 };
+export const verifiers: Record<string, Verifier> = { ...ch02, ...ch03, ...ch04, ...ch05, ...ch06, ...ch07, ...ch08, ...ch09 };

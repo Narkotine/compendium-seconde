@@ -256,6 +256,7 @@ mark { background: color-mix(in srgb, var(--retenir) 30%, transparent); color: i
 .num-in input { font: inherit; width: 8rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
 .ival-in { display: grid; gap: .6rem; }
 .ival-part { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.ival-part[hidden] { display: none; }
 .bracket { width: 2.5rem; height: 2.5rem; border-radius: 8px; border: 2px solid var(--accent); background: var(--bg); color: var(--accent-ink); font: 700 1.25rem/1 var(--font); cursor: pointer; }
 .bound-wrap { display: flex; gap: .2rem; align-items: center; }
 .bound { font: inherit; width: 6.5rem; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }

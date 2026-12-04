@@ -22,7 +22,11 @@ const DEFAULT: Shot[] = [
   { type: 'c11-tableau-signes', vp: 'ordi', theme: 'dark' },
   { type: 'c16-arbre', vp: 'mobile', theme: 'light' },
   { type: 'c18-ordonner', vp: 'ordi', theme: 'light', hint: true },
-  { type: 'c10-tableau-variations', vp: 'mobile', theme: 'light', hub: true },
+  { type: 'c10-sens-courbe', vp: 'mobile', theme: 'light', hub: true },
+  { type: 'c14-mediane-quartiles', vp: 'ordi', theme: 'dark' },
+  { type: 'c15-conditionnelle', vp: 'mobile', theme: 'dark' },
+  { type: 'c17-appartenance', vp: 'mobile', theme: 'light' },
+  { type: 'c18-while', vp: 'mobile', theme: 'dark' },
 ];
 const list: Shot[] = args.length ? args.flatMap((t) => [{ type: t, vp: 'mobile' as const, theme: 'light' as const }, { type: t, vp: 'ordi' as const, theme: 'dark' as const }]) : DEFAULT;
 const { srv, origin } = await serve();
@@ -39,12 +43,14 @@ for (const s of list) {
   if (s.hub) {
     await p.goto(`${BASE}#/entrainement/${ch.slug}`, { waitUntil: 'networkidle0' });
     await p.waitForSelector('.ex-types');
+    await p.addStyleTag({ content: '#toasts{display:none!important}' });
     await new Promise((r) => setTimeout(r, 200));
     await p.screenshot({ path: `${OUT}hub-${ch.slug.slice(0, 2)}-${s.vp}-${s.theme}.png` });
     console.log('capture', `hub-${ch.slug.slice(0, 2)}-${s.vp}-${s.theme}.png`);
   }
   await p.goto(`${BASE}#/entrainement/${ch.slug}/serie?t=${s.type}&g=${seedToStr(SEED)}`, { waitUntil: 'networkidle0' });
   await p.waitForSelector('.ex-card');
+  await p.addStyleTag({ content: '#toasts{display:none!important}' });
   if (s.hint) await p.click('[data-role="hint"]');
   await p.evaluate(async () => { await document.fonts.ready; });
   await new Promise((r) => setTimeout(r, 250));

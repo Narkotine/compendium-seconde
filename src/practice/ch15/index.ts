@@ -26,7 +26,7 @@ const CTX: Ctx[] = [
   {
     pop: 'élèves', corner: 'Élève, régime',
     rows: [{ label: 'Fille', L: 'F', vp: 'sont des filles', np: 'filles' }, { label: 'Garçon', L: 'G', vp: 'sont des garçons', np: 'garçons' }],
-    cols: [{ label: 'Externe', L: 'E', vp: 'sont externes', np: 'externes' }, { label: 'Demi-pensionnaire', L: 'D', vp: 'sont demi-pensionnaires', np: 'demi-pensionnaires' }, { label: 'Interne', L: 'I', vp: 'sont internes', np: 'internes' }],
+    cols: [{ label: 'Externe', L: 'E', vp: 'sont externes', np: 'externes' }, { label: 'Demi-pens.', L: 'D', vp: 'sont demi-pensionnaires', np: 'demi-pensionnaires' }, { label: 'Interne', L: 'I', vp: 'sont internes', np: 'internes' }],
   },
   {
     pop: 'clients', corner: 'Âge, carte',
@@ -59,7 +59,7 @@ type Tab = ReturnType<typeof makeTable>;
 function tableTex(c: Ctx, t: Tab, hide?: (i: number, j: number) => string | null) {
   const cell = (i: number, j: number, v: number) => hide?.(i, j) ?? String(v);
   const R = c.rows.length, K = c.cols.length;
-  return texTable([`\\text{${c.corner}}`, ...c.cols.map((m) => `\\text{${m.label}}`), '\\text{Total}'], [
+  return texTable(['', ...c.cols.map((m) => `\\text{${m.label}}`), '\\text{Total}'], [
     ...c.rows.map((m, i) => [`\\text{${m.label}}`, ...t.cells[i].map((v, j) => cell(i, j, v)), cell(i, K, t.tot[i])]),
     ['\\text{Total}', ...t.colT.map((v, j) => cell(R, j, v)), cell(R, K, t.N)],
   ]);

@@ -229,11 +229,12 @@ mark { background: color-mix(in srgb, var(--retenir) 30%, transparent); color: i
 /* --- entraînement */
 .practice { max-width: var(--maxw); margin: 0 auto; padding: .5rem 1rem 5.5rem; }
 .practice-cta { margin: .8rem 0 0; }
-.ex-types { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.ex-types { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
 .ex-type { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; align-items: center; padding: .9rem 1rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
-.ex-type-body { flex: 1; min-width: 12rem; }
+.ex-type-body { flex: 1 1 12rem; min-width: 0; }
 .ex-type h2 { margin: 0 0 .3rem; font-size: 1.15rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .ex-type p { margin: .2rem 0; }
+.ex-type .ex-ex { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 .ex-ex { font-size: .92rem; }
 .stars { letter-spacing: .05em; color: var(--retenir); font-weight: 700; }
 .stars .off { color: var(--line); }

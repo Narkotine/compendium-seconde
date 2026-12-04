@@ -34,7 +34,7 @@ function first(ch: ChapterPractice, type: string): Exercise {
 }
 
 /** Texte visible d’un message (sans les formules). */
-const plainMsg = (m: string) => m.replace(/\$[^$]*\$/g, ' ').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim().split(' ').filter((w) => w.length > 3).slice(0, 4);
+const plainMsg = (m: string) => m.replace(/\$[^$]*\$/g, ' ').replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim().split(' ').filter((w) => w.length > 3).slice(0, 4);
 
 async function fillText(p: Page, sel: string, v: string) {
   await p.$eval(sel, (el, val) => { const i = el as HTMLInputElement; i.value = ''; i.focus(); }, v);

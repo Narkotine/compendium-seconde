@@ -284,7 +284,7 @@ mark { background: color-mix(in srgb, var(--retenir) 30%, transparent); color: i
 
 /* --- Exercices : nouveaux modes de saisie et figures (v0.3) --- */
 .ex-fig { margin: .8rem 0; overflow-x: auto; }
-.ex-svg { display: block; max-width: 100%; height: auto; margin: 0 auto; font: 12px var(--font); }
+.ex-svg { display: block; width: auto; height: auto; max-width: 100%; margin: 0 auto; font: 12px var(--font); fill: currentColor; stroke: none; stroke-width: 1; color: var(--text); }
 .ex-svg .fg-grid { stroke: var(--line); stroke-width: 1; fill: none; }
 .ex-svg .fg-axis { stroke: var(--text); stroke-width: 1.4; fill: none; }
 .ex-svg .fg-axis-h { fill: var(--text); }
@@ -304,7 +304,8 @@ mark { background: color-mix(in srgb, var(--retenir) 30%, transparent); color: i
 .ex-svg .fg-vec2-h { fill: var(--link); }
 .ex-svg .fg-vec3 { stroke: var(--ok); stroke-width: 2.2; fill: none; }
 .ex-svg .fg-vec3-h { fill: var(--ok); }
-.ex-svg .fg-vlbl { fill: var(--text); font-weight: 700; font-size: 13px; font-style: italic; }
+.ex-svg .fg-vlbl { fill: var(--text); font: italic 17px "KaTeX_Math", "Times New Roman", serif; }
+.ex-svg .fg-vec-t { fill: var(--accent-ink); } .ex-svg .fg-vec2-t { fill: var(--link); } .ex-svg .fg-vec3-t { fill: var(--ok); }
 .ex-svg .fg-bar { fill: color-mix(in srgb, var(--accent) 35%, transparent); stroke: var(--accent); }
 .ex-code { background: var(--surface-2); border-radius: 10px; padding: .7rem .9rem; overflow-x: auto; font-size: .95rem; line-height: 1.45; }
 .ex-card code, .order-txt code, .choice code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }

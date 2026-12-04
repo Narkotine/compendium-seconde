@@ -88,8 +88,11 @@ export class Fig {
     const ex = X2 - 7 * Math.cos(a), ey = Y2 - 7 * Math.sin(a);
     let s = `<path class="${cls}" d="M${f2(X1)} ${f2(Y1)}L${f2(ex)} ${f2(ey)}"/>${this.arrowHead(X1, Y1, X2, Y2, cls + '-h')}`;
     if (label) {
-      const mx = (X1 + X2) / 2 - 10 * Math.sin(a), my = (Y1 + Y2) / 2 + 10 * Math.cos(a) * -1;
-      s += `<text class="fg-vlbl ${cls}-t" x="${f2(mx)}" y="${f2(my + 4)}" text-anchor="middle">${escT(label)}</text>`;
+      // Nom du vecteur en italique, décalé perpendiculairement, surmonté d’une petite flèche.
+      const mx = (X1 + X2) / 2 + 14 * Math.sin(a), my = (Y1 + Y2) / 2 - 14 * Math.cos(a);
+      const ty = my + 5;
+      s += `<text class="fg-vlbl ${cls}-t" x="${f2(mx)}" y="${f2(ty)}" text-anchor="middle">${escT(label)}</text>`;
+      s += `<path class="${cls}" style="stroke-width:1.3" d="M${f2(mx - 4.5)} ${f2(ty - 13)}H${f2(mx + 4.5)}M${f2(mx + 2)} ${f2(ty - 15.5)}L${f2(mx + 4.5)} ${f2(ty - 13)}L${f2(mx + 2)} ${f2(ty - 10.5)}"/>`;
     }
     return this.add(s);
   }

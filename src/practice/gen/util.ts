@@ -56,3 +56,7 @@ export function texTable(head: string[], rows: string[][], firstColLeft = true):
   const line = (r: string[]) => r.join(' & ') + ' \\\\ \\hline';
   return `\\begin{array}{${spec}}\\hline ${line(head)} ${rows.map(line).join(' ')}\\end{array}`;
 }
+/** Fraction toujours écrite en fraction (ou entier), jamais en décimal. */
+export const tf = (v: Q) => (v.d === 1 ? String(v.n) : `${v.n < 0 ? '-' : ''}\\dfrac{${Math.abs(v.n)}}{${v.d}}`);
+/** Idem entre parenthèses si négatif. */
+export const tfp = (v: Q) => (v.n < 0 ? `\\left(${tf(v)}\\right)` : tf(v));

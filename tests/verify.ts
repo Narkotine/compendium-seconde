@@ -4,6 +4,7 @@
  */
 import type { Exercise } from '../src/practice/engine/types';
 import { ch02 } from './verify/ch02';
+import { ch03 } from './verify/ch03';
 
 export type Verifier = (ex: Exercise) => string | null;
-export const verifiers: Record<string, Verifier> = { ...ch02 };
+export const verifiers: Record<string, Verifier> = { ...ch02, ...ch03 };

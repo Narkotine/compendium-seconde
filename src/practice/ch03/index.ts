@@ -299,8 +299,8 @@ function gcdN(a: number, b: number) { while (b) [a, b] = [b, a % b]; return Math
 // ------------------------------------------------------------------ développer avec des racines
 const identitesRacines: Generator = {
   id: 'c03-developper-racines',
-  title: 'Développer avec des racines (★★)',
-  desc: 'Développer (a + √b)² ou (a + √b)(a − √b) et écrire le résultat p + q√b.',
+  title: 'Développer avec des racines',
+  desc: '(★★) Développer (a + √b)² ou (a + √b)(a − √b) et écrire le résultat p + q√b.',
   course: link('s3-2', '§ 3.2 Développer avec des racines'),
   example: '(3 + \\sqrt{2})^2 = 11 + 6\\sqrt{2}',
   generate(rng: Rng): ExerciseBody {

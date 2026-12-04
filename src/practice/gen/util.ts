@@ -60,3 +60,10 @@ export function texTable(head: string[], rows: string[][], firstColLeft = true):
 export const tf = (v: Q) => (v.d === 1 ? String(v.n) : `${v.n < 0 ? '-' : ''}\\dfrac{${Math.abs(v.n)}}{${v.d}}`);
 /** Idem entre parenthèses si négatif. */
 export const tfp = (v: Q) => (v.n < 0 ? `\\left(${tf(v)}\\right)` : tf(v));
+/** Terme c·v^k en TeX (« 3x^2 », « -x », « + 5 »), avec signe si non premier. */
+export function term(c: number, k: number, first = false, v = 'x'): string {
+  const a = Math.abs(c);
+  const body = k === 0 ? String(a) : `${a === 1 ? '' : a}${v}${k > 1 ? `^${k}` : ''}`;
+  if (first) return (c < 0 ? '-' : '') + body;
+  return c < 0 ? ` - ${body}` : ` + ${body}`;
+}

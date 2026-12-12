@@ -42,3 +42,25 @@ export const ch16: Record<string, Verifier> = {
     return near(ans(ex), pM * se / 100 / pT) ? null : 'Bayes';
   },
 };
+
+/** Probabilité exacte d’une fonction essai() par énumération des tirages (randint) ou longueur (random). */
+function exactProba(code: string): number {
+  const ri = [...code.matchAll(/(\w) = randint\((\d+), (\d+)\)/g)].map((m) => ({ v: m[1], lo: +m[2], hi: +m[3] }));
+  const ret = /return (.+)$/m.exec(code)![1];
+  const rnd = /random\(\) < ([\d.]+)/.exec(ret);
+  if (rnd) return Number(rnd[1]);
+  const js = ret.replace(/==/g, '===');
+  let fav = 0, tot = 0;
+  const rec = (i: number, env: Record<string, number>) => {
+    if (i === ri.length) { tot++; if (Function(...Object.keys(env), `return ${js}`)(...Object.values(env))) fav++; return; }
+    for (let x = ri[i].lo; x <= ri[i].hi; x++) rec(i + 1, { ...env, [ri[i].v]: x });
+  };
+  rec(0, {});
+  return fav / tot;
+}
+ch16['c16-grands-nombres'] = (ex) => {
+  const d = D(ex);
+  if (d.form === 'memoire') return near(ans(ex), d.coin ? 0.5 : 1 / 6) ? null : 'mémoire';
+  return A(ex).options[A(ex).correct] === `$${String(Math.round(d.f10000 * 100) / 100).replace('.', '{,}')}$` ? null : 'estimation';
+};
+ch16['c16-simulation'] = (ex) => (near(ans(ex), exactProba(D(ex).code)) ? null : `simulation ${exactProba(D(ex).code)}`);

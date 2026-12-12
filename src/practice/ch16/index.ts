@@ -2,7 +2,7 @@
 import { q, eq, add, sub, mul, divQ, texQ, isDecimal, type Q } from '../engine/q';
 import type { Rng } from '../engine/rng';
 import type { ChapterPractice, ExerciseBody, Generator, Mistake } from '../engine/types';
-import { linkTo, texTable, tf } from '../gen/util';
+import { linkTo, mcq, texTable, tf } from '../gen/util';
 import { tree2 } from '../engine/svg';
 
 const CH = '16-probabilites-conditionnelles';
@@ -311,8 +311,136 @@ const depistage: Generator = {
   },
 };
 
+// ------------------------------------------------------------------ loi des grands nombres
+const EXPS = ['une punaise retombe pointe en haut', 'un bouchon retombe sur le côté', 'un gobelet retombe à l’endroit', 'une pièce de jeu tombe sur la face marquée', 'un dé truqué donne $6$'];
+const r2 = (v: number) => Math.round(v * 100) / 100;
+const dec4 = (v: number) => String(v).replace('.', '{,}');
+const grandsNombres: Generator = {
+  id: 'c16-grands-nombres',
+  title: 'Loi des grands nombres',
+  desc: 'Estimer une probabilité par une fréquence sur un grand échantillon ; le hasard ne « compense » pas.',
+  course: link('s2', '§ 2 Loi des grands nombres'),
+  example: '\\text{fréquence sur } 10\\,000 \\text{ essais} \\approx P',
+  generate(rng: Rng): ExerciseBody {
+    if (rng.chance(0.35)) {
+      const coin = rng.chance(0.5), k = rng.int(3, 9);
+      const good = coin ? q(1, 2) : q(1, 6);
+      const ms: Mistake[] = [];
+      addNum(ms, good, q(1), 'Le hasard ne « compense » pas : les lancers sont indépendants, la pièce ou le dé n’a pas de mémoire.');
+      addNum(ms, good, q(0), 'Les lancers précédents n’ont aucune influence : l’issue reste possible, avec la même probabilité.');
+      if (!coin) addNum(ms, good, q(1, 2), 'Un dé a six faces équiprobables : obtenir $6$ ou non, ce ne sont pas deux issues équiprobables.');
+      else addNum(ms, good, q(k + 1, k + 2), 'Les lancers sont indépendants : les résultats précédents ne changent pas la probabilité du suivant.');
+      return {
+        title: 'Le hasard n’a pas de mémoire',
+        statement: coin ? `Une pièce équilibrée vient de tomber $${k}$ fois de suite sur pile. Quelle est la probabilité qu’elle tombe sur face au lancer suivant ?` : `Avec un dé équilibré, Léo n’a pas obtenu de $6$ lors de ses $${k}$ derniers lancers. Quelle est la probabilité d’obtenir $6$ au lancer suivant ?`,
+        answer: { kind: 'num', label: '$P =$', expect: good, attempts: 2 },
+        mistakes: ms,
+        hint: 'Les lancers sont indépendants : la loi de probabilité est la même à chaque lancer, quoi qu’il soit arrivé avant.',
+        solution: [`Chaque lancer est indépendant des précédents : ${coin ? 'la pièce' : 'le dé'} n’a pas de mémoire.`, `La probabilité reste celle du modèle : $P = ${tf(good)}$. La loi des grands nombres porte sur les fréquences sur un **grand nombre** de lancers, pas sur le lancer suivant.`],
+        expected: `$${tf(good)}$`,
+        key: `gn:m:${coin}:${k}`,
+        data: { kind: 'gen', form: 'memoire', coin },
+      };
+    }
+    for (;;) {
+      const what = rng.pick(EXPS);
+      const p = rng.int(15, 85) / 100;
+      if (Math.abs(p - 0.5) < 0.08) continue;
+      const fr = (n: number, d: number) => Math.min(n, Math.max(0, Math.round(n * p + rng.int(-d, d)))) / n;
+      const f10 = fr(10, 3), f100 = fr(100, 7), f1000 = fr(1000, 18), f10000 = fr(10000, 40);
+      const good = r2(f10000);
+      const mean = r2((f10 + f100 + f1000 + f10000) / 4);
+      const cand = [{ v: r2(f10), msg: 'Sur $10$ essais seulement, la fréquence fluctue beaucoup : c’est le plus **grand** échantillon qui donne la meilleure estimation.' }, { v: 0.5, msg: 'Deux issues possibles ne veut pas dire deux issues équiprobables : le modèle se construit à partir des fréquences observées.' }, { v: mean, msg: 'On ne fait pas la moyenne des fréquences : l’échantillon de $10\\,000$ essais contient beaucoup plus d’information que les autres.' }];
+      if (cand.some((c) => Math.abs(c.v - good) < 0.03) || new Set(cand.map((c) => c.v)).size < 3) continue;
+      const show = (v: number) => `$${dec4(v)}$`;
+      const { answer, mistakes } = mcq(rng, show(good), cand.map((c) => ({ o: show(c.v), msg: c.msg })));
+      return {
+        title: 'Estimer une probabilité',
+        statement: `On a simulé ou réalisé l’expérience « ${what} » un grand nombre de fois. Le tableau donne la fréquence observée selon le nombre d’essais. Quelle valeur est la meilleure estimation de la probabilité de cet évènement ?`,
+        display: texTable(['\\text{Nombre d’essais}', '10', '100', '1\\,000', '10\\,000'], [['\\text{Fréquence}', dec4(f10), dec4(f100), dec4(f1000), dec4(f10000)]]),
+        answer, mistakes,
+        hint: 'Loi des grands nombres : plus le nombre d’essais est grand, plus la fréquence observée est proche de la probabilité.',
+        solution: [`La fréquence se stabilise quand le nombre d’essais augmente : $${dec4(f10)}$, $${dec4(f100)}$, $${dec4(f1000)}$, $${dec4(f10000)}$.`, `On estime la probabilité par la fréquence sur le plus grand échantillon : $P \\approx ${dec4(good)}$.`],
+        expected: show(good),
+        key: `gn:f:${what}:${f10}:${f100}:${f1000}:${f10000}`,
+        data: { kind: 'gen', form: 'freq', f10000, good },
+      };
+    }
+  },
+};
+
+// ------------------------------------------------------------------ simulation Python
+const simulation: Generator = {
+  id: 'c16-simulation',
+  title: 'Simuler avec Python',
+  desc: 'Lire une fonction de simulation (randint, random) et trouver la probabilité vers laquelle tend la fréquence.',
+  course: link('s2', '§ 2 Simulation'),
+  example: '\\texttt{randint(1, 6)} : \\text{entier de 1 à 6, bornes comprises}',
+  generate(rng: Rng): ExerciseBody {
+    const form = rng.int(0, 4);
+    let code: string[], good: Q, ms: Mistake[] = [], sol: string[], key: string;
+    const add = (v: Q, msg: string) => addNum(ms, good, v, msg);
+    if (form === 0) {
+      const n = rng.pick([6, 8, 10, 12, 20]), k = rng.int(3, n - 1), strict = rng.chance(0.4);
+      code = ['from random import randint', '', 'def essai():', `    a = randint(1, ${n})`, `    return a ${strict ? '<' : '<='} ${k}`];
+      const c = strict ? k - 1 : k;
+      good = q(c, n);
+      add(q(c, n - 1), `\`randint(1, ${n})\` renvoie un entier de $1$ à $${n}$, **bornes comprises** : $${n}$ issues équiprobables.`);
+      add(q(strict ? k : k - 1, n), strict ? `\`a < ${k}\` exclut $${k}$ : les issues favorables vont de $1$ à $${k - 1}$.` : `\`a <= ${k}\` inclut $${k}$ : les issues favorables vont de $1$ à $${k}$.`);
+      sol = [`\`randint(1, ${n})\` donne un entier de $1$ à $${n}$, chacun avec la probabilité $${tf(q(1, n))}$.`, `\`a ${strict ? '<' : '<='} ${k}\` est vrai pour $a$ de $1$ à $${c}$, soit $${c}$ issues : $P = \\dfrac{${c}}{${n}}${good.d !== n ? ` = ${tf(good)}` : ''}$.`];
+      key = `${n}:${k}:${strict}`;
+    } else if (form === 1) {
+      const sm = rng.int(2, 12);
+      const cnt = 6 - Math.abs(sm - 7);
+      code = ['from random import randint', '', 'def essai():', '    a = randint(1, 6)', '    b = randint(1, 6)', `    return a + b == ${sm}`];
+      good = q(cnt, 36);
+      add(q(1, 11), 'Les $11$ sommes possibles ne sont pas équiprobables : ce sont les $36$ couples $(a\\,;b)$ qui le sont.');
+      add(q(cnt, 6), 'Il y a $6 \\times 6 = 36$ couples $(a\\,;b)$ équiprobables, pas $6$.');
+      const pairs = []; for (let a = 1; a <= 6; a++) { const b = sm - a; if (b >= 1 && b <= 6) pairs.push(`(${a}\\,;${b})`); }
+      sol = [`Les couples $(a\\,;b)$ sont équiprobables : $6 \\times 6 = 36$ issues.`, `Somme $${sm}$ : $${pairs.join(', ')}$, soit $${cnt}$ couples ; $P = \\dfrac{${cnt}}{36}${good.d !== 36 ? ` = ${tf(good)}` : ''}$.`];
+      key = `${sm}`;
+    } else if (form === 2) {
+      const pp = q(rng.int(2, 18) * 5, 100);
+      code = ['from random import random', '', 'def essai():', `    return random() < ${String(pp.n / pp.d)}`];
+      good = pp;
+      add(sub(ONE, pp), `\`random()\` renvoie un réel de $[0\\,;1[$ ; il est inférieur à $${T(pp)}$ dans une proportion $${T(pp)}$ des cas, pas $1 - ${T(pp)}$.`);
+      sol = ['`random()` renvoie un réel au hasard dans $[0\\,;1[$, uniformément.', `La probabilité qu’il soit inférieur à $${T(pp)}$ est la longueur de $[0\\,;${T(pp)}[$, soit $${T(pp)}$.`];
+      key = `${T(pp)}`;
+    } else if (form === 3) {
+      const t = rng.int(0, 2);
+      code = ['from random import randint', '', 'def essai():', '    a = randint(0, 1)', '    b = randint(0, 1)', `    return a + b == ${t}`];
+      good = t === 1 ? q(1, 2) : q(1, 4);
+      add(q(1, 3), 'Les sommes $0$, $1$ et $2$ ne sont pas équiprobables : ce sont les $4$ couples $(a\\,;b)$ qui le sont.');
+      sol = ['Couples équiprobables : $(0\\,;0)$, $(0\\,;1)$, $(1\\,;0)$, $(1\\,;1)$.', `Somme $${t}$ : $${t === 1 ? '2' : '1'}$ couple${t === 1 ? 's' : ''} sur $4$, donc $P = ${tf(good)}$.`];
+      key = `${t}`;
+    } else {
+      const m = rng.pick([2, 3, 4, 5]), n = rng.pick([6, 10, 12, 20]);
+      const cnt = Math.floor(n / m);
+      code = ['from random import randint', '', 'def essai():', `    a = randint(1, ${n})`, `    return a % ${m} == 0`];
+      good = q(cnt, n);
+      add(q(cnt + 1, n + 1), `\`randint(1, ${n})\` ne renvoie jamais $0$ : les issues vont de $1$ à $${n}$.`);
+      add(q(1, m), `Cela vaudrait $${tf(q(1, m))}$ si $${n}$ était un multiple de $${m}$ ; ici, compte les multiples de $${m}$ entre $1$ et $${n}$.`);
+      sol = [`\`a % ${m} == 0\` est vrai quand $a$ est un multiple de $${m}$.`, `Entre $1$ et $${n}$, il y a $${cnt}$ multiples de $${m}$ : $P = \\dfrac{${cnt}}{${n}}${good.d !== n ? ` = ${tf(good)}` : ''}$.`];
+      key = `${m}:${n}`;
+    }
+    ms = ms.filter((x) => x.on !== 'num' || !eq(x.value, good));
+    return {
+      title: 'Simulation',
+      statement: 'La fonction `essai()` simule une expérience aléatoire et renvoie `True` ou `False`. On l’appelle un très grand nombre de fois. Vers quelle probabilité la fréquence de `True` se rapproche-t-elle ? (valeur exacte)',
+      code: code.join('\n'),
+      answer: { kind: 'num', label: '$P =$', expect: good, attempts: 2 },
+      mistakes: ms,
+      hint: 'Repère les issues équiprobables (`randint(a, b)` : de $a$ à $b$ bornes comprises ; `random()` : un réel de $[0\\,;1[$), puis compte les issues favorables.',
+      solution: sol,
+      expected: `$${tf(good)}$`,
+      key: `si:${form}:${key}`,
+      data: { kind: 'gen', form, code: code.join('\n') },
+    };
+  },
+};
+
 export const ch16: ChapterPractice = {
   slug: CH,
   title: 'Probabilités',
-  generators: [equi, reunion, condTab, arbre, branches, depistage],
+  generators: [equi, reunion, condTab, arbre, branches, depistage, grandsNombres, simulation],
 };

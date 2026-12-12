@@ -203,3 +203,63 @@ export function varSvg(xs: (number | string)[], ys: number[], name = 'f', title 
   }
   return `<svg class="ex-svg ex-svg--tab" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escT(title)}" xmlns="http://www.w3.org/2000/svg">${p.join('')}${arrows.join('')}</svg>`;
 }
+
+/**
+ * Boîtes à moustaches horizontales sur un axe gradué (une graduation par unité, nombres
+ * tous les `labelStep`). Valeurs entières, lisibles sans ambiguïté.
+ */
+export function boxSvg(series: { name: string; v: [number, number, number, number, number] }[], lo: number, hi: number, labelStep: number, title: string): string {
+  const W = 340, L = 22, R = 18, rowH = 50, top = 8;
+  const sx = (v: number) => L + ((v - lo) * (W - L - R)) / (hi - lo);
+  const axisY = top + rowH * series.length + 8, H = axisY + 26;
+  const p: string[] = [];
+  for (let v = lo; v <= hi; v++) p.push(`<path class="fg-grid" d="M${f2(sx(v))} ${top}V${axisY}"/>`);
+  p.push(`<path class="fg-axis" d="M${L - 6} ${axisY}H${W - R + 6}"/>`);
+  for (let v = lo; v <= hi; v++) {
+    const big = (v - lo) % labelStep === 0;
+    p.push(`<path class="fg-axis" d="M${f2(sx(v))} ${axisY - (big ? 5 : 3)}V${axisY + (big ? 5 : 3)}"/>`);
+    if (big) p.push(`<text class="fg-tick" x="${f2(sx(v))}" y="${axisY + 18}" text-anchor="middle">${String(v).replace(/^-/, '−')}</text>`);
+  }
+  series.forEach((s, i) => {
+    const [mn, q1, me, q3, mx] = s.v.map(sx);
+    const cy = top + rowH * i + 30, h = 18;
+    p.push(`<text class="fg-lbl" x="${L - 14}" y="${cy - h / 2 - 5}">${escT(s.name)}</text>`);
+    p.push(`<path class="fg-seg" d="M${f2(mn)} ${cy}H${f2(q1)}M${f2(q3)} ${cy}H${f2(mx)}M${f2(mn)} ${cy - 6}V${cy + 6}M${f2(mx)} ${cy - 6}V${cy + 6}"/>`);
+    p.push(`<rect class="fg-bar" x="${f2(q1)}" y="${cy - h / 2}" width="${f2(q3 - q1)}" height="${h}"/>`);
+    p.push(`<path class="fg-line" d="M${f2(me)} ${cy - h / 2}V${cy + h / 2}"/>`);
+  });
+  return `<svg class="ex-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escT(title)}" xmlns="http://www.w3.org/2000/svg">${p.join('')}</svg>`;
+}
+
+/**
+ * Diagramme en barres empilées à 100 % : une barre par groupe, une couleur par modalité,
+ * quadrillage tous les 10 %. `pct[g][k]` = pourcentage de la modalité k dans le groupe g.
+ */
+export function stackSvg(groups: string[], cats: string[], pct: number[][], title: string): string {
+  const W = 340, L = 44, top = 10, ph = 200, barW = 54;
+  const gap = (W - L - 10 - barW * groups.length) / (groups.length + 1);
+  const Y = (v: number) => top + ph - (v * ph) / 100;
+  const p: string[] = [];
+  for (let v = 0; v <= 100; v += 10) {
+    p.push(`<path class="fg-grid" d="M${L} ${f2(Y(v))}H${W - 6}"/>`);
+    p.push(`<text class="fg-tick" x="${L - 6}" y="${f2(Y(v) + 4)}" text-anchor="end">${v} %</text>`);
+  }
+  groups.forEach((g, i) => {
+    const x = L + gap * (i + 1) + barW * i;
+    let acc = 0;
+    pct[i].forEach((v, k) => {
+      p.push(`<rect class="fg-s${k}" x="${f2(x)}" y="${f2(Y(acc + v))}" width="${barW}" height="${f2((v * ph) / 100)}"/>`);
+      acc += v;
+    });
+    p.push(`<text class="fg-lbl" x="${f2(x + barW / 2)}" y="${top + ph + 18}" text-anchor="middle">${escT(g)}</text>`);
+  });
+  p.push(`<path class="fg-axis" d="M${L} ${top}V${top + ph}H${W - 6}"/>`);
+  const ly = top + ph + 34;
+  let lx = L - 30;
+  cats.forEach((c, k) => {
+    p.push(`<rect class="fg-s${k}" x="${lx}" y="${ly}" width="14" height="14"/><text class="fg-tick fg-leg" x="${lx + 19}" y="${ly + 12}">${escT(c)}</text>`);
+    lx += 26 + c.length * 7;
+  });
+  const H = ly + 22;
+  return `<svg class="ex-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escT(title)}" xmlns="http://www.w3.org/2000/svg">${p.join('')}</svg>`;
+}

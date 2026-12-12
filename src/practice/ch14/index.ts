@@ -3,6 +3,7 @@ import { q, eq, add, mul, divQ, texQ, isDecimal, type Q } from '../engine/q';
 import type { Rng } from '../engine/rng';
 import type { ChapterPractice, ExerciseBody, Generator, Mistake } from '../engine/types';
 import { linkTo, mcq, texTable } from '../gen/util';
+import { boxSvg } from '../engine/svg';
 
 const CH = '14-statistiques-descriptives';
 const link = linkTo(CH);
@@ -360,8 +361,132 @@ const classes: Generator = {
   },
 };
 
+// ------------------------------------------------------------------ boîte à moustaches
+type Box = [number, number, number, number, number];
+function randBox(rng: Rng, lo: number, hi: number): Box {
+  for (;;) {
+    const v = Array.from({ length: 5 }, () => rng.int(lo, hi)).sort((a, b) => a - b) as Box;
+    if (new Set(v).size === 5 && v[4] - v[0] >= 6) return v;
+  }
+}
+const BOXCTX = [
+  { what: 'les notes (sur 20) d’une classe à un contrôle', name: 'Notes', lo: 0, hi: 20, step: 2 },
+  { what: 'les temps (en minutes) mis par des élèves pour finir un exercice', name: 'Temps', lo: 4, hi: 24, step: 2 },
+  { what: 'les nombres de SMS envoyés en une journée par des adolescents', name: 'SMS', lo: 10, hi: 30, step: 2 },
+];
+const boite: Generator = {
+  id: 'c14-boite',
+  title: 'Lire une boîte à moustaches',
+  desc: 'Lire médiane et quartiles sur une boîte à moustaches, puis calculer l’écart interquartile et l’étendue.',
+  course: link('s2', '§ 2 Écart interquartile ; boîte à moustaches'),
+  example: 'Q_3 - Q_1 \\text{ (écart interquartile)},\\ \\max - \\min \\text{ (étendue)}',
+  generate(rng: Rng): ExerciseBody {
+    const c = rng.pick(BOXCTX);
+    const v = randBox(rng, c.lo, c.hi);
+    const [mn, q1, me, q3, mx] = v;
+    const ms: Mistake[] = [];
+    const fld = (field: number, good: number, val: number, msg: string) => { if (val !== good && !ms.some((m) => m.on === 'field' && m.field === field && m.value.n === val)) ms.push({ on: 'field', field, value: q(val), msg }); };
+    fld(1, q3 - q1, mx - mn, 'C’est l’étendue (maximum − minimum) ; l’écart interquartile est la largeur de la **boîte**, $Q_3 - Q_1$.');
+    fld(1, q3 - q1, q3 - me, 'L’écart interquartile va de $Q_1$ à $Q_3$, pas de la médiane à $Q_3$.');
+    fld(2, mx - mn, q3 - q1, 'C’est l’écart interquartile ; l’étendue va d’une extrémité des moustaches à l’autre : maximum − minimum.');
+    fld(0, me, Math.round((q1 + q3) / 2) === me ? -1 : Math.round((q1 + q3) / 2), 'La médiane est le trait **dans** la boîte, pas forcément son milieu.');
+    const okMs = ms.filter((m) => m.on !== 'field' || m.value.n >= 0);
+    return {
+      title: 'Boîte à moustaches',
+      statement: `La boîte à moustaches résume ${c.what}. Lire la médiane, puis calculer l’écart interquartile et l’étendue.`,
+      figure: boxSvg([{ name: c.name, v }], c.lo, c.hi, c.step, 'Boîte à moustaches'),
+      answer: { kind: 'nums', layout: 'row', fields: [{ label: '$Me =$', expect: q(me) }, { label: '$Q_3 - Q_1 =$', expect: q(q3 - q1) }, { label: 'Étendue :', expect: q(mx - mn) }], attempts: 2 },
+      mistakes: okMs,
+      hint: 'De gauche à droite : minimum, $Q_1$ (bord gauche de la boîte), médiane (trait intérieur), $Q_3$ (bord droit), maximum. Une graduation vaut $1$.',
+      solution: [
+        `Lecture : minimum $${mn}$, $Q_1 = ${q1}$, $Me = ${me}$, $Q_3 = ${q3}$, maximum $${mx}$.`,
+        `Écart interquartile : $Q_3 - Q_1 = ${q3} - ${q1} = ${q3 - q1}$.`,
+        `Étendue : $${mx} - ${mn} = ${mx - mn}$.`,
+      ],
+      expected: `$Me = ${me}$, $Q_3 - Q_1 = ${q3 - q1}$, étendue $${mx - mn}$`,
+      key: `bx:${c.name}:${v.join(',')}`,
+      data: { kind: 'gen', v },
+    };
+  },
+};
+
+// ------------------------------------------------------------------ comparer deux séries
+const comparer: Generator = {
+  id: 'c14-comparer',
+  title: 'Comparer deux séries',
+  desc: 'Choisir l’affirmation justifiée à partir de deux boîtes à moustaches ou des couples (moyenne ; écart type).',
+  course: link('s5', '§ 5 Comparer deux séries'),
+  example: '\\text{même moyenne, } \\sigma \\text{ plus petit : série plus homogène}',
+  generate(rng: Rng): ExerciseBody {
+    if (rng.chance(0.4)) {
+      for (;;) {
+        const mA = q(rng.int(90, 140), 10), mB = q(rng.int(90, 140), 10);
+        const sA = q(rng.int(10, 50), 10), sB = q(rng.int(10, 50), 10);
+        const dm = Math.abs(f(mA) - f(mB)), ds = Math.abs(f(sA) - f(sB));
+        if (dm > 0.6 || ds < 1.2) continue;
+        const homo = f(sA) < f(sB) ? 'A' : 'B', other = homo === 'A' ? 'B' : 'A';
+        const hi0 = f(mA) > f(mB) ? 'A' : f(mA) < f(mB) ? 'B' : null;
+        const higher = hi0 === other ? hi0 : null;
+        const opts = [`La classe ${homo} a des résultats plus homogènes.`, `La classe ${other} a des résultats plus homogènes.`, ...(higher ? [`La classe ${higher} a des résultats plus homogènes, car sa moyenne est plus élevée.`] : []), 'On ne peut rien dire de la dispersion sans connaître toutes les notes.'];
+        const { answer, mistakes } = mcq(rng, opts[0], [
+          { o: opts[1], msg: `L’écart type de la classe ${other} est le plus **grand** : ses notes sont plus dispersées autour de la moyenne.` },
+          ...(higher ? [{ o: opts[2], msg: 'La moyenne renseigne sur la **position**, pas sur la dispersion : c’est l’écart type qui mesure l’homogénéité.' }] : []),
+          { o: opts[opts.length - 1], msg: 'L’écart type suffit pour comparer les dispersions autour de la moyenne.' },
+        ]);
+        return {
+          title: 'Comparer deux séries',
+          statement: `Au même contrôle, la classe A a une moyenne de $${T(mA)}$ et un écart type de $${T(sA)}$ ; la classe B, une moyenne de $${T(mB)}$ et un écart type de $${T(sB)}$. Quelle affirmation est justifiée ?`,
+          answer, mistakes,
+          hint: 'La moyenne indique la position ; l’écart type mesure la dispersion autour de la moyenne : plus il est petit, plus la série est homogène.',
+          solution: [`Les moyennes sont proches ($${T(mA)}$ et $${T(mB)}$).`, `$\\sigma_{${homo}} = ${T(homo === 'A' ? sA : sB)} < \\sigma_{${other}} = ${T(homo === 'A' ? sB : sA)}$ : les notes de la classe ${homo} sont plus regroupées autour de la moyenne, ses résultats sont plus homogènes.`],
+          expected: opts[0],
+          key: `cs:ms:${T(mA)}:${T(sA)}:${T(mB)}:${T(sB)}`,
+          data: { kind: 'gen', form: 'ms', sA, sB, good: homo },
+        };
+      }
+    }
+    for (;;) {
+      const c = rng.pick(BOXCTX);
+      const A = randBox(rng, c.lo, c.hi), B = randBox(rng, c.lo, c.hi);
+      const iA = A[3] - A[1], iB = B[3] - B[1];
+      if (iA === iB || A[2] === B[2]) continue;
+      const more = iA > iB ? 'A' : 'B', less = more === 'A' ? 'B' : 'A';
+      const S = (n: string) => (n === 'A' ? A : B);
+      const trues: [string, string][] = [
+        ['t1', `Au moins la moitié des valeurs de A sont supérieures ou égales à $${A[2]}$.`],
+        ['t2', `Au moins $25$ % des valeurs de B sont supérieures ou égales à $${B[3]}$.`],
+        ['t3', `La série ${more} a le plus grand écart interquartile.`],
+        ['t4', `Au moins $75$ % des valeurs de A sont supérieures ou égales à $${A[1]}$.`],
+      ];
+      const falses: [string, string, string][] = [
+        ['f1', `Au moins $75$ % des valeurs de A sont supérieures ou égales à $${A[3]}$.`, `$Q_3 = ${A[3]}$ : au moins $75$ % des valeurs lui sont **inférieures** ou égales ; on sait seulement qu’au moins $25$ % lui sont supérieures ou égales.`],
+        ['f2', `La moyenne de la série B vaut $${B[2]}$.`, `Le trait dans la boîte est la **médiane** ; une boîte à moustaches ne donne pas la moyenne.`],
+        ['f3', `Toutes les valeurs de B sont comprises entre $${B[1]}$ et $${B[3]}$.`, 'La boîte contient environ la moitié des valeurs, les plus centrales ; les moustaches vont du minimum au maximum.'],
+        ['f4', `La série ${less} a le plus grand écart interquartile.`, `Écarts interquartiles : $${iA}$ pour A, $${iB}$ pour B ; c’est la série ${more} qui a la boîte la plus large.`],
+        ['f5', `Exactement la moitié des valeurs de A sont strictement inférieures à $${A[2]}$.`, 'La médiane garantit « au moins la moitié inférieures **ou égales** », pas « exactement la moitié strictement inférieures ».'],
+      ];
+      const t = rng.pick(trues);
+      const fs = rng.shuffle(falses).slice(0, 3);
+      const { answer, mistakes } = mcq(rng, t[1], fs.map((x) => ({ o: x[1], msg: x[2] })));
+      void S;
+      return {
+        title: 'Comparer deux séries',
+        statement: `Les boîtes à moustaches résument ${c.what}, pour deux groupes A et B. Quelle affirmation est justifiée ?`,
+        figure: boxSvg([{ name: 'A', v: A }, { name: 'B', v: B }], c.lo, c.hi, c.step, 'Deux boîtes à moustaches'),
+        answer, mistakes,
+        hint: 'Au moins la moitié des valeurs sont $\\leqslant Me$ et au moins la moitié $\\geqslant Me$ ; au moins $25$ % sont $\\leqslant Q_1$, au moins $75$ % sont $\\leqslant Q_3$. La largeur de la boîte est l’écart interquartile.',
+        solution: [`A : $(${A.join('\\,;')})$ ; B : $(${B.join('\\,;')})$ (min ; $Q_1$ ; $Me$ ; $Q_3$ ; max).`, `Écarts interquartiles : $${A[3]} - ${A[1]} = ${iA}$ et $${B[3]} - ${B[1]} = ${iB}$.`, `Affirmation justifiée : ${t[1]}`],
+        expected: t[1],
+        key: `cs:bx:${A.join(',')}:${B.join(',')}:${t[0]}:${fs.map((x) => x[0]).join('')}`,
+        data: { kind: 'gen', form: 'box', A, B, t: t[0], fs: fs.map((x) => x[0]) },
+      };
+    }
+  },
+};
+const f = (v: Q) => v.n / v.d;
+
 export const ch14: ChapterPractice = {
   slug: CH,
   title: 'Statistiques à une variable',
-  generators: [moyenne, quartiles, ecartType, transformation, ajout, classes],
+  generators: [moyenne, quartiles, ecartType, transformation, ajout, classes, boite, comparer],
 };

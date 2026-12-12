@@ -350,3 +350,7 @@ mark { background: color-mix(in srgb, var(--retenir) 30%, transparent); color: i
 .ex-svg .fg-tv { fill: var(--text); font: 15px "KaTeX_Main", "Times New Roman", serif; }
 .ex-svg .fg-tarrow { stroke: var(--accent); stroke-width: 1.8; fill: none; }
 .ex-svg .fg-tarrow-h { fill: var(--accent); }
+.ex-svg .fg-s0 { fill: color-mix(in srgb, var(--accent) 70%, transparent); stroke: var(--surface); stroke-width: 1.5; }
+.ex-svg .fg-s1 { fill: color-mix(in srgb, var(--link) 55%, transparent); stroke: var(--surface); stroke-width: 1.5; }
+.ex-svg .fg-s2 { fill: color-mix(in srgb, var(--ok) 45%, transparent); stroke: var(--surface); stroke-width: 1.5; }
+.ex-svg .fg-leg { fill: var(--text); font-size: 12px; }

@@ -41,3 +41,24 @@ export const ch14: Record<string, Verifier> = {
     return o.includes(`[${bounds[i]}\\,;${bounds[i + 1]}[`) ? null : 'classe médiane';
   },
 };
+
+const boxChecks: Record<string, Verifier> = {
+  'c14-boite': (ex) => {
+    const v: number[] = D(ex).v; const [a, b, c] = fields(ex);
+    return v.every((x, i) => i === 0 || x > v[i - 1]) && a === v[2] && b === v[3] - v[1] && c === v[4] - v[0] ? null : 'boîte';
+  },
+  'c14-comparer': (ex) => {
+    const d = D(ex); const a = A(ex);
+    if (d.form === 'ms') { const homo = f(d.sA) < f(d.sB) ? 'A' : 'B'; return a.options[a.correct].startsWith(`La classe ${homo} a des résultats plus homogènes.`) ? null : 'homogénéité'; }
+    const [A_, B_] = [d.A, d.B]; const iA = A_[3] - A_[1], iB = B_[3] - B_[1];
+    // vérité de chaque affirmation, recalculée à partir des définitions
+    const truth: Record<string, boolean> = { t1: true, t2: true, t3: true, t4: true, f1: false, f2: false, f3: false, f4: false, f5: false };
+    if (iA === iB) return 'écarts égaux';
+    const correctText: string = a.options[a.correct];
+    const isTrue = truth[d.t] && !d.fs.some((x: string) => truth[x]);
+    const expectT3 = `La série ${iA > iB ? 'A' : 'B'} a le plus grand écart interquartile.`;
+    if (d.t === 't3' && correctText !== expectT3) return 't3';
+    return isTrue ? null : 'affirmations';
+  },
+};
+Object.assign(ch14, boxChecks);

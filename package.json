@@ -1,6 +1,6 @@
 {
   "name": "compendium-seconde-app",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Maths Seconde : PWA hors ligne du compendium de maths de seconde (programme BO n° 14 du 2 avril 2026), avec exercices générés",

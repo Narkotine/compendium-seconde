@@ -48,3 +48,23 @@ export const ch17: Record<string, Verifier> = {
     return ok && A(ex).accept([A(ex).fields[0].expect]) ? null : 'contre-exemple';
   },
 };
+
+/** Ordre reconstitué = ordre canonique ; la conclusion commence par « Donc » ou « Dans tous les cas ». */
+const proofCheck = (ex: any) => {
+  const a = A(ex); const steps: string[] = D(ex).steps;
+  if (a.order.map((i: number) => a.items[i]).join('\n') !== steps.join('\n')) return 'ordre';
+  if (!/^(Donc|Dans tous les cas)/.test(steps[steps.length - 1])) return 'conclusion';
+  return null;
+};
+ch17['c17-disjonction'] = (ex) => {
+  const r = proofCheck(ex); if (r) return r;
+  const st: string[] = D(ex).steps;
+  return st.filter((x) => x.startsWith('Cas ')).length === 2 ? null : 'deux cas';
+};
+ch17['c17-absurde'] = (ex) => {
+  const r = proofCheck(ex); if (r) return r;
+  const d = D(ex);
+  if (!d.steps[0].startsWith('Supposons')) return 'supposition';
+  if (d.t <= 1 && !(d.m * d.m < d.k && d.k < (d.m + 1) ** 2)) return 'encadrement';
+  return null;
+};

@@ -331,8 +331,139 @@ const contreExemple: Generator = {
 };
 function gcd(a: number, b: number): number { return b ? gcd(b, a % b) : Math.abs(a); }
 
+// ------------------------------------------------------------------ démonstrations à remettre dans l’ordre
+/** Mélange des étapes ; `wrong` donne des suites d’étapes (indices canoniques) erronées, avec leur message. */
+function proofOrder(rng: Rng, steps: string[], wrong: [number[], string][]) {
+  const n = steps.length;
+  const id = Array.from({ length: n }, (_, i) => i);
+  let perm = rng.shuffle(id);
+  while (perm.every((p, i) => p === i)) perm = rng.shuffle(id);
+  const items = perm.map((i) => steps[i]);
+  const order = id.map((i) => perm.indexOf(i));
+  const mistakes: Mistake[] = wrong.map(([seq, msg]) => ({ on: 'order', order: seq.map((l) => order[l]), msg }));
+  return { items, order, mistakes, perm };
+}
+const lin = (a: number) => (a > 0 ? `x - ${a}` : `x + ${-a}`);
+
+const disjonction: Generator = {
+  id: 'c17-disjonction',
+  title: 'Disjonction des cas',
+  desc: 'Remettre dans l’ordre une démonstration qui étudie tous les cas possibles.',
+  course: link('s5', '§ 5 Raisonnements : disjonction des cas'),
+  example: '\\text{cas 1, cas 2, donc dans tous les cas}',
+  generate(rng: Rng): ExerciseBody {
+    let claim: string, first: string, steps: string[], wrong: [number[], string][];
+    const CONC = 'La conclusion vient en dernier : on ne peut l’affirmer qu’après avoir traité **tous** les cas.';
+    if (rng.chance(0.5)) {
+      const k = 2 * rng.int(0, 7) + 1, minus = rng.chance(0.4);
+      const kn = `${minus ? '-' : '+'} ${k === 1 ? '' : k}n`;
+      const fac = `n(n ${minus ? '-' : '+'} ${k})`;
+      claim = `pour tout entier naturel $n$, $n^2 ${kn}$ est pair`;
+      first = 'le cas où $n$ est pair';
+      steps = [
+        `On factorise : $n^2 ${kn} = ${fac}$.`,
+        `Cas 1 : $n$ est pair. Alors le produit $${fac}$ est pair, car l’un de ses facteurs est pair.`,
+        `Cas 2 : $n$ est impair. Comme $${k}$ est impair, $n ${minus ? '-' : '+'} ${k}$ est pair, donc $${fac}$ est pair.`,
+        `Dans tous les cas, $n^2 ${kn}$ est pair.`,
+      ];
+      wrong = [[[3, 0, 1, 2], CONC], [[0, 2, 1, 3], 'L’énoncé demande de traiter d’abord le cas où $n$ est pair.'], [[1, 2, 0, 3], 'La factorisation sert dans les deux cas : elle se fait au début, avant de séparer les cas.']];
+    } else {
+      let a = rng.int(-9, 9); if (a === 0) a = 4;
+      const xa = lin(a);
+      claim = `pour tout réel $x$, $|${xa}| + ${xa} \\geqslant 0$`;
+      first = `le cas $x \\geqslant ${a}$`;
+      steps = [
+        `Cas 1 : $x \\geqslant ${a}$. Alors $${xa} \\geqslant 0$, donc $|${xa}| = ${xa}$.`,
+        `On obtient $|${xa}| + ${xa} = 2(${xa}) \\geqslant 0$.`,
+        `Cas 2 : $x < ${a}$. Alors $${xa} < 0$, donc $|${xa}| = -(${xa})$.`,
+        `On obtient $|${xa}| + ${xa} = -(${xa}) + ${xa} = 0$, donc l’inégalité est vraie.`,
+        `Dans tous les cas, $|${xa}| + ${xa} \\geqslant 0$.`,
+      ];
+      wrong = [[[4, 0, 1, 2, 3], CONC], [[2, 3, 0, 1, 4], `L’énoncé demande de traiter d’abord le cas $x \\geqslant ${a}$.`], [[0, 3, 2, 1, 4], `Si $x \\geqslant ${a}$, $|${xa}| = ${xa}$ : la somme vaut $2(${xa})$, pas $0$. Chaque calcul suit le cas qui le justifie.`]];
+    }
+    const { items, order, mistakes, perm } = proofOrder(rng, steps, wrong);
+    return {
+      title: 'Disjonction des cas',
+      statement: `On veut démontrer que ${claim}. Les étapes de la démonstration ont été mélangées. Remettre les étapes dans l’ordre (on traite d’abord ${first}).`,
+      answer: { kind: 'order', items, order, first: 'première étape', last: 'dernière étape', attempts: 2 },
+      mistakes,
+      hint: 'Une disjonction des cas : on prépare (si besoin), on traite chaque cas avec sa justification, puis on conclut « dans tous les cas ».',
+      solution: [...steps.map((t, i) => `${i + 1}. ${t}`), 'Les cas couvrent toutes les possibilités : la propriété est donc démontrée pour tous les nombres.'],
+      expected: 'l’ordre ci-dessous',
+      key: `dj:${claim}:${perm.join('')}`,
+      data: { kind: 'gen', steps },
+    };
+  },
+};
+
+const absurde: Generator = {
+  id: 'c17-absurde',
+  title: 'Raisonnement par l’absurde',
+  desc: 'Remettre dans l’ordre une démonstration par l’absurde : supposer le contraire, aboutir à une contradiction.',
+  course: link('s5', '§ 5 Raisonnements : par l’absurde'),
+  example: '\\text{supposer le contraire} \\Rightarrow \\text{contradiction}',
+  generate(rng: Rng): ExerciseBody {
+    let claim: string, steps: string[], wrong: [number[], string][], extra: Record<string, number> = {};
+    const CONC = 'On ne peut conclure qu’après avoir obtenu la contradiction : la conclusion est la dernière étape.';
+    const START = 'Un raisonnement par l’absurde commence par **supposer le contraire** de ce qu’on veut démontrer.';
+    const t = rng.int(0, 3);
+    if (t <= 1) {
+      let k: number; do k = rng.int(5, 99); while (Number.isInteger(Math.sqrt(k)));
+      const m = Math.floor(Math.sqrt(k));
+      extra = { k, m };
+      claim = `$\\sqrt{${k}}$ n’est pas un nombre entier`;
+      steps = [
+        `Supposons que $\\sqrt{${k}}$ soit un entier, noté $n$.`,
+        `Alors $n^2 = ${k}$.`,
+        `Or $${m}^2 = ${m * m}$ et $${m + 1}^2 = ${(m + 1) ** 2}$, donc $${m}^2 < n^2 < ${m + 1}^2$.`,
+        `Comme $n$ est positif, on en déduit $${m} < n < ${m + 1}$.`,
+        `Aucun entier n’est strictement compris entre $${m}$ et $${m + 1}$ : c’est une contradiction.`,
+        `Donc $\\sqrt{${k}}$ n’est pas un entier.`,
+      ];
+      wrong = [[[5, 0, 1, 2, 3, 4], CONC], [[1, 0, 2, 3, 4, 5], START], [[0, 1, 3, 2, 4, 5], `L’encadrement $${m} < n < ${m + 1}$ se **déduit** de celui des carrés : il vient après.`]];
+    } else if (t === 2) {
+      const even = rng.chance(0.5);
+      const [P, I] = even ? ['pair', 'impair'] : ['impair', 'pair'];
+      claim = `pour tout entier $n$, si $n^2$ est ${P}, alors $n$ est ${P}`;
+      steps = [
+        `Supposons que $n^2$ soit ${P} et que $n$ soit ${I}.`,
+        even ? 'On écrit $n = 2p + 1$, avec $p$ entier.' : 'On écrit $n = 2p$, avec $p$ entier.',
+        even ? 'Alors $n^2 = 4p^2 + 4p + 1 = 2(2p^2 + 2p) + 1$.' : 'Alors $n^2 = 4p^2 = 2 \\times 2p^2$.',
+        `Donc $n^2$ est ${I}, ce qui contredit l’hypothèse « $n^2$ est ${P} ».`,
+        `Donc $n$ est ${P}.`,
+      ];
+      extra = { even: even ? 1 : 0 };
+      wrong = [[[4, 0, 1, 2, 3], CONC], [[1, 0, 2, 3, 4], START], [[0, 2, 1, 3, 4], 'On écrit d’abord $n$ à l’aide de $p$ ; le calcul de $n^2$ vient ensuite.']];
+    } else {
+      const k = rng.int(2, 12);
+      extra = { k };
+      claim = `il n’existe pas de plus grand multiple de $${k}$`;
+      steps = [
+        `Supposons qu’il existe un plus grand multiple de $${k}$, noté $N$.`,
+        `$N = ${k}q$ avec $q$ entier, donc $N + ${k} = ${k}(q + 1)$ est aussi un multiple de $${k}$.`,
+        `Or $N + ${k} > N$.`,
+        `On a trouvé un multiple de $${k}$ plus grand que $N$ : c’est une contradiction.`,
+        `Donc il n’existe pas de plus grand multiple de $${k}$.`,
+      ];
+      wrong = [[[4, 0, 1, 2, 3], CONC], [[1, 0, 2, 3, 4], START], [[0, 2, 3, 1, 4], `Pour obtenir la contradiction, il faut d’abord savoir que $N + ${k}$ est un multiple de $${k}$.`]];
+    }
+    const { items, order, mistakes, perm } = proofOrder(rng, steps, wrong);
+    return {
+      title: 'Par l’absurde',
+      statement: `On veut démontrer par l’absurde que ${claim}. Les étapes ont été mélangées. Remettre les étapes dans l’ordre.`,
+      answer: { kind: 'order', items, order, first: 'première étape', last: 'dernière étape', attempts: 2 },
+      mistakes,
+      hint: 'Supposer le contraire, en tirer des conséquences, aboutir à une contradiction, puis conclure.',
+      solution: [...steps.map((s2, i) => `${i + 1}. ${s2}`), 'La supposition mène à une contradiction : elle est fausse, donc la propriété est vraie.'],
+      expected: 'l’ordre ci-dessous',
+      key: `ab:${claim}:${perm.join('')}`,
+      data: { kind: 'gen', steps, t, ...extra },
+    };
+  },
+};
+
 export const ch17: ChapterPractice = {
   slug: CH,
   title: 'Ensembles et logique',
-  generators: [operations, cardinal, appartenance, negation, implication, contreExemple],
+  generators: [operations, cardinal, appartenance, negation, implication, contreExemple, disjonction, absurde],
 };

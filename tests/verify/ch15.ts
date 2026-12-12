@@ -31,3 +31,11 @@ export const ch15: Record<string, Verifier> = {
     return A(ex).correct === best ? null : 'comparaison';
   },
 };
+
+ch15['c15-diagramme'] = (ex) => {
+  const { form, pct, g, k, N } = D(ex);
+  if (pct.some((r: number[]) => sum(r) !== 100)) return 'barres ≠ 100 %';
+  if (form === 'read') return ans(ex) === pct[g][k] ? null : 'lecture';
+  if (form === 'count') return ans(ex) === N * pct[g][k] / 100 ? null : 'effectif';
+  const col = pct.map((r: number[]) => r[k]); return A(ex).correct === col.indexOf(Math.max(...col)) ? null : 'comparaison';
+};

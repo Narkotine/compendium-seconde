@@ -3,11 +3,13 @@ import { q, eq, mul, divQ, texQ, isDecimal, type Q } from '../engine/q';
 import type { Rng } from '../engine/rng';
 import type { ChapterPractice, ExerciseBody, Generator, Mistake } from '../engine/types';
 import { linkTo, mcq, pct, texTable } from '../gen/util';
+import { stackSvg } from '../engine/svg';
 
 const CH = '15-tableaux-croises';
 const link = linkTo(CH);
 const T = (v: Q | number) => texQ(typeof v === 'number' ? q(v) : v);
 const H = q(100);
+const de = (w: string) => (/^[aeéèiouy]/i.test(w) ? `d’${w}` : `de ${w}`);
 const sum = (xs: number[]) => xs.reduce((s, x) => s + x, 0);
 /** Pourcentage « propre » : décimal avec au plus deux chiffres après la virgule. */
 const nicePct = (a: number, b: number) => { const p = divQ(mul(q(a), H), q(b)); return isDecimal(p) && p.d <= 4 ? p : null; };
@@ -322,7 +324,7 @@ const comparer: Generator = {
       const { answer, mistakes } = mcq(rng, opts[best], wrong, { order: opts });
       return {
         title: 'Comparer des groupes',
-        statement: `Le tableau croisé donne la répartition de $${t.N}$ ${c.pop}. Dans quel groupe la proportion de ${c.pop} qui ${b.vp} est-elle la plus grande ?`,
+        statement: `Le tableau croisé donne la répartition de $${t.N}$ ${c.pop}. Dans quel groupe la proportion ${de(c.pop)} qui ${b.vp} est-elle la plus grande ?`,
         display: tableTex(c, t),
         answer,
         mistakes,
@@ -339,8 +341,86 @@ const comparer: Generator = {
   },
 };
 
+// ------------------------------------------------------------------ diagramme en barres empilées
+const diagramme: Generator = {
+  id: 'c15-diagramme',
+  title: 'Lire un diagramme empilé à 100 %',
+  desc: 'Lire une fréquence conditionnelle sur un diagramme en barres empilées (hauteur d’un morceau, pas son sommet), comparer des groupes.',
+  course: link('s5', '§ 5 Représenter un croisement'),
+  example: '\\text{hauteur du morceau} = \\text{haut} - \\text{bas}',
+  generate(rng: Rng): ExerciseBody {
+    for (;;) {
+      const c = rng.pick(CTX.filter((x) => x.cols.length === 3 || rng.chance(0.5)));
+      const G = c.rows.length, K = c.cols.length;
+      const pctRows = c.rows.map(() => {
+        for (;;) { const cuts = Array.from({ length: K - 1 }, () => rng.int(1, 9)).sort((a, b) => a - b); const v = [...cuts, 10].map((x, i) => (x - (i ? cuts[i - 1] : 0)) * 10); if (v.every((x) => x >= 10)) return v; }
+      });
+      const fig = stackSvg(c.rows.map((r) => r.label), c.cols.map((m) => m.label), pctRows, 'Diagramme en barres empilées à 100 %');
+      const g = rng.int(0, G - 1), k = rng.int(K > 2 ? 1 : 0, K - 1);
+      const v = pctRows[g][k], below = pctRows[g].slice(0, k).reduce((a, b) => a + b, 0);
+      const form = rng.pick(['read', 'read', 'count', 'compare'] as const);
+      const intro = `Le diagramme donne, pour chaque groupe, la répartition des ${c.pop} (en %).`;
+      if (form === 'compare') {
+        const col = pctRows.map((r) => r[k]);
+        const best = col.indexOf(Math.max(...col));
+        if (col.filter((x) => x === col[best]).length > 1) continue;
+        const tops = pctRows.map((r) => r.slice(0, k + 1).reduce((a, b) => a + b, 0));
+        const topBest = tops.indexOf(Math.max(...tops));
+        const wrong = c.rows.map((r, i) => ({ i, o: r.label })).filter((w) => w.i !== best).map((w) => ({ o: w.o, msg: w.i === topBest && k > 0 ? `Le morceau « ${c.cols[k].label} » monte plus haut dans ce groupe, mais il commence aussi plus haut : sa **hauteur** n’y est que de $${col[w.i]}$ %.` : `Dans ce groupe, le morceau « ${c.cols[k].label} » mesure $${col[w.i]}$ %, moins que $${col[best]}$ %.` }));
+        const { answer, mistakes } = mcq(rng, c.rows[best].label, wrong, { order: c.rows.map((r) => r.label) });
+        return {
+          title: 'Comparer sur un diagramme',
+          statement: `${intro} Dans quel groupe la proportion ${de(c.pop)} qui ${c.cols[k].vp} est-elle la plus grande ?`,
+          figure: fig, answer, mistakes,
+          hint: 'La proportion se lit sur la **hauteur** du morceau (haut − bas), pas sur la position de son sommet.',
+          solution: [...c.rows.map((r, i) => `${r.label} : $${pctRows[i].slice(0, k).reduce((a, b) => a + b, 0) + col[i]} - ${pctRows[i].slice(0, k).reduce((a, b) => a + b, 0)} = ${col[i]}$ %.`), `La plus grande proportion est dans le groupe « ${c.rows[best].label} ».`],
+          expected: c.rows[best].label,
+          key: `dg:c:${c.corner}:${pctRows.flat().join(',')}:${k}`,
+          data: { kind: 'gen', form, pct: pctRows, g, k },
+        };
+      }
+      const ms: Mistake[] = [];
+      if (form === 'read') {
+        if (k > 0) addNum(ms, q(v), q(below + v), `$${below + v}$ % est le **sommet** du morceau ; sa hauteur est $${below + v} - ${below}$.`);
+        addNum(ms, q(v), q(100 - v), `$${100 - v}$ % est la part de **tous les autres** morceaux de la barre ($100 - ${v}$).`);
+        const other = (g + 1) % G;
+        if (pctRows[other][k] !== v) addNum(ms, q(v), q(pctRows[other][k]), `C’est la barre du groupe « ${c.rows[other].label} » ; lis celle du groupe « ${c.rows[g].label} ».`);
+        return {
+          title: 'Lire un diagramme',
+          statement: `${intro} Dans le groupe « ${c.rows[g].label} », quel pourcentage des ${c.pop} ${c.cols[k].vp} ?`,
+          figure: fig,
+          answer: { kind: 'num', label: 'Pourcentage :', unit: '%', expect: q(v), attempts: 2 },
+          mistakes: ms,
+          hint: 'Repère le morceau de la bonne couleur dans la bonne barre ; sa hauteur se lit par différence : haut − bas. Une ligne du quadrillage vaut $10$ %.',
+          solution: [`Dans la barre « ${c.rows[g].label} », le morceau « ${c.cols[k].label} » va de $${below}$ % à $${below + v}$ %.`, `Sa hauteur : $${below + v} - ${below} = ${v}$, soit $${v}$ %.`],
+          expected: `$${v}\\,\\%$`,
+          key: `dg:r:${c.corner}:${pctRows.flat().join(',')}:${g}:${k}`,
+          data: { kind: 'gen', form, pct: pctRows, g, k },
+        };
+      }
+      const N = rng.pick([20, 30, 40, 50, 60, 80, 120, 150, 200]);
+      const n = (N * v) / 100;
+      if (!Number.isInteger(n) || !Number.isInteger((N * (below + v)) / 100)) continue;
+      if (k > 0) addNum(ms, q(n), q((N * (below + v)) / 100), `Tu as pris le sommet du morceau ($${below + v}$ %) au lieu de sa hauteur ($${v}$ %).`);
+      addNum(ms, q(n), q(v), `$${v}$ % est une proportion ; il faut l’appliquer à l’effectif du groupe : $${v}$ % de $${N}$.`);
+      return {
+        title: 'Effectif à partir d’un diagramme',
+        statement: `${intro} Le groupe « ${c.rows[g].label} » compte $${N}$ ${c.pop}. Combien d’entre eux ${c.cols[k].vp} ?`,
+        figure: fig,
+        answer: { kind: 'num', label: 'Effectif :', expect: q(n), attempts: 2 },
+        mistakes: ms,
+        hint: 'Lis la proportion (hauteur du morceau), puis calcule ce pourcentage de l’effectif du groupe.',
+        solution: [`Le morceau « ${c.cols[k].label} » de la barre « ${c.rows[g].label} » mesure $${below + v} - ${below} = ${v}$ %.`, `$${v}$ % de $${N}$ : $${N} \\times ${T(q(v, 100))} = ${n}$.`],
+        expected: `$${n}$`,
+        key: `dg:n:${c.corner}:${pctRows.flat().join(',')}:${g}:${k}:${N}`,
+        data: { kind: 'gen', form, pct: pctRows, g, k, N },
+      };
+    }
+  },
+};
+
 export const ch15: ChapterPractice = {
   slug: CH,
   title: 'Tableaux croisés',
-  generators: [typeVar, completer, marginale, conditionnelle, formulation, comparer],
+  generators: [typeVar, completer, marginale, conditionnelle, formulation, comparer, diagramme],
 };
